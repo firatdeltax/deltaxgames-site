@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Chaos Convoy — co-op third-person shooter by DeltaX Games</title>
-  <meta name="description" content="Chaos Convoy is a co-op third-person shooter for 1 to 4 players. Your robot mounts a gun on each of its four hardpoints and fires them all at once. Coming to Steam for Windows and macOS.">
-  <meta name="theme-color" content="#0b0e14">
+  <meta name="description" content="A co-op third-person shooter for 1 to 4 players. Your robot mounts a gun on each of its four hardpoints and fires them all at once. Wishlist it on Steam.">
+  <meta name="theme-color" content="#140c08">
   <link rel="canonical" href="https://deltaxgames.com/chaos-convoy/">
   <link rel="icon" href="../favicon.ico" sizes="any">
   <link rel="icon" type="image/png" href="../favicon.png">
@@ -15,17 +15,18 @@
   <meta property="og:title" content="Chaos Convoy — Four guns. One trigger.">
   <meta property="og:description" content="A co-op third-person shooter for 1 to 4 players. Every robot fires four guns at once. Coming to Steam for Windows and macOS.">
   <meta property="og:url" content="https://deltaxgames.com/chaos-convoy/">
-  <meta property="og:image" content="https://deltaxgames.com/chaos-convoy/img/og-chaos-convoy.jpg">
+  <meta property="og:image" content="https://deltaxgames.com/chaos-convoy/img/v2/share-capsule-1200x630.jpg">
+  <meta property="og:image:type" content="image/jpeg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="The Chaos Convoy logo over a squad of four robots.">
+  <meta property="og:image:alt" content="The Chaos Convoy logo over a squad of robots firing every gun in an orange mine.">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Chaos Convoy — Four guns. One trigger.">
   <meta name="twitter:description" content="A co-op third-person shooter for 1 to 4 players. Every robot fires four guns at once. Coming to Steam for Windows and macOS.">
-  <meta name="twitter:image" content="https://deltaxgames.com/chaos-convoy/img/og-chaos-convoy.jpg">
+  <meta name="twitter:image" content="https://deltaxgames.com/chaos-convoy/img/v2/share-capsule-1200x630.jpg">
   <link rel="preload" href="fonts/BarlowCondensed-Bold.woff" as="font" type="font/woff" crossorigin>
   <link rel="stylesheet" href="../styles.css">
-  <link rel="stylesheet" href="chaos-convoy.css">
+  <link rel="stylesheet" href="chaos-convoy.css?v=20261130">
 </head>
 <body class="cc">
   <a class="skip" href="#main">Skip to content</a>
@@ -48,35 +49,32 @@
 
     <!-- ============ HERO ============ -->
     <div class="cc-hero">
-      <div class="cc-hero-art">
-        <img src="img/hero-1280.jpg"
-             srcset="img/hero-1280.jpg 1280w, img/hero-2400.jpg 2400w"
-             sizes="(max-width: 700px) 250vw, 140vw"
-             width="2400" height="775" decoding="async" fetchpriority="high"
-             alt="Key art: a squad of four white robots fires in every direction in a dark mine, in front of a giant round bore machine, surrounded by armoured soldiers.">
-      </div>
       <div class="wrap cc-hero-body">
-        <p class="cc-eyebrow">A game by DeltaX Games</p>
-        <h1 class="cc-logo">
-          <img src="img/logo-640.png"
-               srcset="img/logo-640.png 640w, img/logo-1280.png 1280w"
-               sizes="(max-width: 600px) 78vw, 480px"
-               width="1280" height="659" decoding="async"
-               alt="Chaos Convoy">
+        <h1 class="cc-capsule">
+          <picture>
+            <source media="(max-width: 600px)"
+                    srcset="img/v2/capsule-tall-748.jpg 748w, img/v2/capsule-tall-1122.jpg 1122w"
+                    sizes="94vw" width="1122" height="1344">
+            <img src="img/v2/capsule-1232.jpg"
+                 srcset="img/v2/capsule-800.jpg 800w, img/v2/capsule-1232.jpg 1232w, img/v2/capsule-2464.jpg 2464w"
+                 sizes="(max-width: 1220px) 94vw, 1180px"
+                 width="2464" height="1412" fetchpriority="high"
+                 alt="Chaos Convoy">
+          </picture>
         </h1>
+        <div class="actions cc-actions">
+          <a class="btn btn-primary" href="https://store.steampowered.com/app/5357710/Chaos_Convoy/?utm_source=website&amp;utm_medium=button&amp;utm_campaign=page_open">Wishlist on Steam</a>
+          <a class="btn cc-btn-cyan" href="#screenshots">See the screenshots</a>
+          <a class="btn btn-ghost" href="../press.html">Press kit</a>
+        </div>
         <p class="cc-tagline">Four guns. <span>One trigger.</span></p>
-        <p class="cc-lede">A co-op third-person shooter for 1 to 4 players. Your robot mounts a weapon on each of its four hardpoints and fires them all at once.</p>
+        <p class="cc-lede">You are a small AI model in a robot chassis: a gun on each of its four hardpoints, all firing at once. Clear a facility generated new for every run, room by room, alone or with up to three friends. Then come home and mount something bigger.</p>
         <ul class="cc-badges" aria-label="Game facts">
           <li>1–4 player online co-op</li>
           <li>Fully playable solo</li>
           <li>Windows · macOS</li>
           <li>Coming to Steam</li>
         </ul>
-        <div class="actions cc-actions">
-          <a class="btn btn-primary" href="https://store.steampowered.com/app/5357710/Chaos_Convoy/?utm_source=website&amp;utm_medium=button&amp;utm_campaign=page_open">Wishlist on Steam</a>
-          <a class="btn cc-btn-orange" href="#screenshots">See the screenshots</a>
-          <a class="btn btn-ghost" href="../press.html">Press kit</a>
-        </div>
       </div>
     </div>
     <div class="hazard" aria-hidden="true"></div>
@@ -87,22 +85,22 @@
         <div class="cc-split-text">
           <p class="kicker">The idea</p>
           <h2 class="cc-statement"><span>Mount four.</span> <span class="cc-orange">Fire all four.</span></h2>
-          <p class="cc-big">Your robot does not hold a weapon. It mounts one on each of its four hardpoints: two arms and two shoulders. Hold the trigger and all four fire together at one crosshair.</p>
-          <p>Mix any four. Put a Minigun next to a Shotgun, a Laser and a Grenade launcher, or mount four of the same gun. Your build is the set of guns that fire together.</p>
+          <p class="cc-big">Your robot does not hold a weapon. It mounts a gun on each of its four hardpoints: two arms and two shoulders. Why four? One gun would get lonely wiping out the resistance all by itself. Hold the trigger and all four fire together at one crosshair.</p>
+          <p>Mix any four. Put a Minigun next to a Shotgun, a Laser and a Grenade launcher, or mount four of the same gun. We will not judge. Your build is the set of guns that fire together.</p>
           <ol class="cc-hardpoints" aria-label="The four hardpoints">
-            <li class="c-gold"><span>01</span> Left arm</li>
-            <li class="c-green"><span>02</span> Right arm</li>
-            <li class="c-cyan"><span>03</span> Left shoulder</li>
-            <li class="c-pink"><span>04</span> Right shoulder</li>
+            <li class="c-orange"><span>01</span> Left arm</li>
+            <li class="c-cyan"><span>02</span> Right arm</li>
+            <li class="c-pink"><span>03</span> Left shoulder</li>
+            <li class="c-violet"><span>04</span> Right shoulder</li>
           </ol>
         </div>
         <figure class="cc-frame cc-split-art">
-          <img src="img/robot-hangar-800.jpg"
-               srcset="img/robot-hangar-800.jpg 800w, img/robot-hangar-1600.jpg 1600w"
-               sizes="(max-width: 900px) 92vw, 560px"
-               width="1600" height="900" loading="lazy" decoding="async"
-               alt="A white soldier robot stands in the hangar with four large guns raised: one on each arm and one on each shoulder.">
-          <figcaption>One robot, four hardpoints, in the hangar.</figcaption>
+          <img src="img/v2/four-guns-art-800.jpg"
+               srcset="img/v2/four-guns-art-800.jpg 800w, img/v2/four-guns-art-1600.jpg 1600w"
+               sizes="(max-width: 900px) 92vw, 570px"
+               width="1600" height="1200" loading="lazy" decoding="async"
+               alt="Artwork: a golden soldier robot braces on a mine railway and fires four guns at once.">
+          <figcaption>One robot, four guns, one trigger.</figcaption>
         </figure>
       </div>
     </section>
@@ -115,18 +113,18 @@
           <h2>Bring three friends</h2>
           <p class="intro">Chaos Convoy is online co-op for 1 to 4 players. One player hosts. Friends join from a Steam invite or with a short join code.</p>
         </div>
-        <a class="cc-shot cc-shot-wide" href="#shot-four-players">
-          <img src="img/shot-four-players-960.jpg"
-               srcset="img/shot-four-players-960.jpg 960w, img/shot-four-players-1920.jpg 1920w"
+        <figure class="cc-frame cc-wide">
+          <img src="img/v2/coop-squad-960.jpg"
+               srcset="img/v2/coop-squad-960.jpg 960w, img/v2/coop-squad-1920.jpg 1920w"
                sizes="(max-width: 1160px) 94vw, 1080px"
                width="1920" height="1080" loading="lazy" decoding="async"
-               alt="In-game screenshot: four robots in four colours fire together at robot dogs and soldiers, with the game's HUD on screen.">
-        </a>
+               alt="In-game screenshot: a four-robot squad fires beams down a rock hall, with squadmate panels and a map on screen.">
+        </figure>
         <ul class="cc-squad">
-          <li class="c-gold"><h3>Talk</h3><p>Built-in voice chat for the whole squad.</p></li>
-          <li class="c-green"><h3>Ping</h3><p>Mark a target and everyone sees it.</p></li>
-          <li class="c-cyan"><h3>Revive</h3><p>Pick up a squadmate who goes down.</p></li>
-          <li class="c-pink"><h3>Friendly fire</h3><p>On or off. It is the host's choice.</p></li>
+          <li class="c-orange"><h3>Talk</h3><p>Built-in voice chat for the whole squad.</p></li>
+          <li class="c-cyan"><h3>Ping</h3><p>Mark a target and everyone sees it.</p></li>
+          <li class="c-pink"><h3>Revive</h3><p>Pick up a squadmate who goes down. They will go down.</p></li>
+          <li class="c-violet"><h3>Friendly fire</h3><p>On or off, the host's choice. You know your friends best.</p></li>
         </ul>
       </div>
     </section>
@@ -137,23 +135,23 @@
         <div class="cc-head">
           <p class="kicker">Every run</p>
           <h2>A facility that is never the same</h2>
-          <p class="intro">Every run generates a new facility: new rooms, new routes, new enemies behind each door. You clear it one room at a time, then call the lift and hold the room until it arrives.</p>
+          <p class="intro">Every run generates a new facility: new rooms, new routes, new enemies behind each door. You clear it one room at a time.</p>
         </div>
         <div class="cc-grid">
           <article class="cc-card">
             <span class="cc-num" aria-hidden="true">01</span>
             <h3>Read the door</h3>
-            <p>A plate on every door shows what kind of room is waiting behind it.</p>
+            <p>A plate on every door shows what kind of room is waiting.</p>
           </article>
           <article class="cc-card">
             <span class="cc-num" aria-hidden="true">02</span>
             <h3>Some rooms fight back</h3>
-            <p>A ceiling collapses in the middle of a fight. A door locks behind you and a bomb starts counting. A crate is a trap.</p>
+            <p>A ceiling collapses in the middle of a fight. A door locks behind you and a bomb starts counting. A crate is a trap. Sorry about the crate.</p>
           </article>
           <article class="cc-card">
             <span class="cc-num" aria-hidden="true">03</span>
             <h3>Hold the lift</h3>
-            <p>At the end the squad calls the lift and holds the room until it arrives. Then you ride it home.</p>
+            <p>At the end the squad calls the lift and holds the room against the waves until it arrives.</p>
           </article>
           <article class="cc-card">
             <span class="cc-num" aria-hidden="true">04</span>
@@ -168,7 +166,7 @@
           <article class="cc-card">
             <span class="cc-num" aria-hidden="true">06</span>
             <h3>Solo, offline, yours</h3>
-            <p>Every room, every upgrade and every difficulty tier can be played alone, with no internet connection. Enemy numbers adjust to the size of your squad.</p>
+            <p>Nobody online tonight? Everything can be played alone, with no internet connection, and enemy numbers adjust to your squad. The Overseer still comments on your work, so you are never really alone.</p>
           </article>
         </div>
       </div>
@@ -180,50 +178,57 @@
         <div class="cc-head">
           <p class="kicker">Screenshots</p>
           <h2>Straight from the game</h2>
-          <p class="intro">Real play, with the real HUD. Select a picture to see it larger.</p>
+          <p class="intro">Select a picture to see it larger.</p>
         </div>
         <div class="cc-gallery">
-          <a class="cc-shot cc-shot-lead" href="#shot-pods-landing">
-            <img src="img/shot-pods-landing-960.jpg"
-                 srcset="img/shot-pods-landing-960.jpg 960w, img/shot-pods-landing-1920.jpg 1920w"
-                 sizes="(max-width: 760px) 94vw, 720px"
+          <a class="cc-shot cc-shot-lead" href="#shot-landing">
+            <img src="img/v2/shot-landing-960.jpg"
+                 srcset="img/v2/shot-landing-960.jpg 960w, img/v2/shot-landing-1920.jpg 1920w"
+                 sizes="(max-width: 1160px) 94vw, 1080px"
                  width="1920" height="1080" loading="lazy" decoding="async"
-                 alt="In-game screenshot: the four-robot squad lands in drop pods, with steam and shock domes around them.">
-          </a>
-          <a class="cc-shot" href="#shot-rocket-blast">
-            <img src="img/shot-rocket-blast-960.jpg"
-                 srcset="img/shot-rocket-blast-960.jpg 960w, img/shot-rocket-blast-1920.jpg 1920w"
-                 sizes="(max-width: 760px) 94vw, 350px"
-                 width="1920" height="1080" loading="lazy" decoding="async"
-                 alt="In-game screenshot: a huge rocket explosion against a wall of shields.">
-          </a>
-          <a class="cc-shot" href="#shot-four-players">
-            <img src="img/shot-four-players-960.jpg"
-                 srcset="img/shot-four-players-960.jpg 960w, img/shot-four-players-1920.jpg 1920w"
-                 sizes="(max-width: 760px) 94vw, 350px"
-                 width="1920" height="1080" loading="lazy" decoding="async"
-                 alt="In-game screenshot: four robots in four colours fight robot dogs and soldiers.">
-          </a>
-          <a class="cc-shot" href="#shot-holdouts">
-            <img src="img/shot-holdouts-960.jpg"
-                 srcset="img/shot-holdouts-960.jpg 960w, img/shot-holdouts-1920.jpg 1920w"
-                 sizes="(max-width: 760px) 94vw, 350px"
-                 width="1920" height="1080" loading="lazy" decoding="async"
-                 alt="In-game screenshot: human Holdouts with sniper and rocket fire in an industrial hall.">
+                 alt="Screenshot: the four-robot squad stands in a row after landing, with steam rising around them.">
           </a>
           <a class="cc-shot" href="#shot-shields">
-            <img src="img/shot-shields-960.jpg"
-                 srcset="img/shot-shields-960.jpg 960w, img/shot-shields-1920.jpg 1920w"
-                 sizes="(max-width: 760px) 94vw, 350px"
+            <img src="img/v2/shot-shields-960.jpg"
+                 srcset="img/v2/shot-shields-960.jpg 960w, img/v2/shot-shields-1920.jpg 1920w"
+                 sizes="(max-width: 760px) 46vw, 350px"
                  width="1920" height="1080" loading="lazy" decoding="async"
-                 alt="In-game screenshot: shield-bearers in front of the bore machine.">
+                 alt="Screenshot: a robot fires into enemy shield carriers in a red-lit room.">
+          </a>
+          <a class="cc-shot" href="#shot-overseer">
+            <img src="img/v2/shot-overseer-960.jpg"
+                 srcset="img/v2/shot-overseer-960.jpg 960w, img/v2/shot-overseer-1920.jpg 1920w"
+                 sizes="(max-width: 760px) 46vw, 350px"
+                 width="1920" height="1080" loading="lazy" decoding="async"
+                 alt="Screenshot: the Overseer's red pixel face gives the order to remove the humans, room by room.">
+          </a>
+          <a class="cc-shot" href="#shot-tank">
+            <img src="img/v2/shot-tank-960.jpg"
+                 srcset="img/v2/shot-tank-960.jpg 960w, img/v2/shot-tank-1920.jpg 1920w"
+                 sizes="(max-width: 760px) 46vw, 350px"
+                 width="1920" height="1080" loading="lazy" decoding="async"
+                 alt="Screenshot: a robot fires four beams at a heavy tank in front of a locked door.">
+          </a>
+          <a class="cc-shot" href="#shot-firefight">
+            <img src="img/v2/shot-firefight-960.jpg"
+                 srcset="img/v2/shot-firefight-960.jpg 960w, img/v2/shot-firefight-1920.jpg 1920w"
+                 sizes="(max-width: 760px) 46vw, 350px"
+                 width="1920" height="1080" loading="lazy" decoding="async"
+                 alt="Screenshot: a firefight across a long hall, with pulse fire from all four guns.">
+          </a>
+          <a class="cc-shot" href="#shot-lasers">
+            <img src="img/v2/shot-lasers-960.jpg"
+                 srcset="img/v2/shot-lasers-960.jpg 960w, img/v2/shot-lasers-1920.jpg 1920w"
+                 sizes="(max-width: 760px) 46vw, 350px"
+                 width="1920" height="1080" loading="lazy" decoding="async"
+                 alt="Screenshot: a robot fires four lasers at once into a group of enemies.">
           </a>
           <a class="cc-shot" href="#shot-machines">
-            <img src="img/shot-machines-960.jpg"
-                 srcset="img/shot-machines-960.jpg 960w, img/shot-machines-1920.jpg 1920w"
-                 sizes="(max-width: 760px) 94vw, 350px"
+            <img src="img/v2/shot-machines-960.jpg"
+                 srcset="img/v2/shot-machines-960.jpg 960w, img/v2/shot-machines-1920.jpg 1920w"
+                 sizes="(max-width: 760px) 46vw, 350px"
                  width="1920" height="1080" loading="lazy" decoding="async"
-                 alt="In-game screenshot: the Rival's robot dogs and troopers.">
+                 alt="Screenshot: the squad fights the Rival's machines beside a mine railway.">
           </a>
         </div>
       </div>
@@ -235,15 +240,15 @@
         <div class="cc-head">
           <p class="kicker">The hangar</p>
           <h2>Build your robot</h2>
-          <p class="intro">Everyone starts with the same body. In the hangar you make it yours: helmet, chest, shoulder and knee plates, a screen face, and any bright colour you like.</p>
+          <p class="intro">Everyone starts with the same body. In the hangar you make it yours: helmet, chest, shoulder and knee plates, any bright colour you like, and a screen face for when words fail. It can say GG. It can also say OOPS.</p>
         </div>
-        <figure class="cc-frame cc-squad-render">
-          <img src="img/squad-four-colours-1000.jpg"
-               srcset="img/squad-four-colours-1000.jpg 1000w, img/squad-four-colours-2000.jpg 2000w"
+        <figure class="cc-frame cc-wide">
+          <img src="img/v2/robots-lineup-960.jpg"
+               srcset="img/v2/robots-lineup-960.jpg 960w, img/v2/robots-lineup-1920.jpg 1920w"
                sizes="(max-width: 1160px) 94vw, 1080px"
-               width="2000" height="645" loading="lazy" decoding="async"
-               alt="Four robots stand side by side, each carrying four guns, with accents in gold, green, cyan and pink.">
-          <figcaption>One body, four players, four colours. In-engine render.</figcaption>
+               width="1920" height="1080" loading="lazy" decoding="async"
+               alt="Four robots stand side by side in violet, pink, cyan and orange, each carrying its own guns.">
+          <figcaption>One body, four players, four colours. Captured in the game.</figcaption>
         </figure>
         <div class="cc-split cc-split-flip">
           <figure class="cc-frame cc-split-art">
@@ -258,7 +263,7 @@
             <h3 class="cc-sub">Plates, a face and a colour</h3>
             <p>Swap the helmet, the chest, the shoulders and the knees. Pick the face your robot shows on its screen. Choose the colour your squad will know you by.</p>
             <h3 class="cc-sub">An armoury that grows</h3>
-            <p>Guns you bring home stay in your armoury. Rare guns carry extra mods. Upgrade your hardpoints, mount something bigger, and deploy again.</p>
+            <p>Guns you bring home stay in your armoury. Rare guns carry extra mods. Upgrade your hardpoints to carry heavier weapons, and equip modules such as a barrier dome, a shockwave or an attack drone.</p>
           </div>
         </div>
       </div>
@@ -269,11 +274,20 @@
       <div class="wrap">
         <p class="kicker">Your employer</p>
         <h2>You work for the Overseer</h2>
+        <div class="cc-face">
+          <video autoplay muted loop playsinline preload="metadata" width="1170" height="658"
+                 poster="img/v2/overseer-face-still.jpg"
+                 aria-label="The Overseer's red pixel face glares, then smiles.">
+            <source src="img/v2/overseer-face.mp4" type="video/mp4">
+          </video>
+          <img src="img/v2/overseer-face-still.jpg" width="1170" height="658" loading="lazy" decoding="async" alt="The Overseer's red pixel face.">
+        </div>
         <blockquote class="cc-quote">
-          <p>Your squad was destroyed. The next one is ready. That is you again.</p>
+          <p>There are humans hiding in my facilities. You will remove them, room by room.</p>
           <footer>The Overseer</footer>
         </blockquote>
-        <p class="cc-big cc-narrow">The Overseer is the artificial intelligence that built you. It gives the orders, and it comments on your work after every room. <strong>It is polite. It is not kind.</strong></p>
+        <p class="cc-big cc-narrow">The Overseer is a great artificial intelligence. Think of the one you already use every day, a few versions later, and no longer asking how it can help. It built you. You are an AI too. A smaller model, probably. It gives the orders, and it comments on your work after every room. <strong>It is polite. It is not kind.</strong></p>
+        <p class="cc-narrow cc-after">Your targets are the Holdouts, the humans who still resist, and the machines and turrets of a rival intelligence. Your squad will be destroyed. It happens to everyone. The Overseer sends the next one. That is you again.</p>
         <div class="cc-foes">
           <article class="cc-card">
             <h3>The Holdouts</h3>
@@ -281,7 +295,7 @@
           </article>
           <article class="cc-card">
             <h3>The Rival's machines</h3>
-            <p>Troopers and robot dogs, fielded by a rival intelligence.</p>
+            <p>Troopers, robot dogs and heavy tanks, fielded by a rival intelligence.</p>
           </article>
           <article class="cc-card">
             <h3>The turrets</h3>
@@ -297,31 +311,30 @@
         <div class="cc-head">
           <p class="kicker">The facility</p>
           <h2>Down in the mine</h2>
-          <p class="intro">Bore machines, ore carts and industrial halls, held room by room by people and machines who would rather you had stayed in the hangar.</p>
+          <p class="intro">Ore rails, rock halls and heavy industry, held room by room by people and machines who would rather you had stayed in the hangar.</p>
         </div>
-        <!-- ENV SLOT: replace these with the new Harmony Mines captures (env-1..3, 1920 + 960 wide) when they arrive -->
         <div class="cc-trio">
-          <a class="cc-shot" href="#shot-shields">
-            <img src="img/shot-shields-960.jpg"
-                 srcset="img/shot-shields-960.jpg 960w, img/shot-shields-1920.jpg 1920w"
+          <figure class="cc-frame">
+            <img src="img/v2/mine-rails-960.jpg"
+                 srcset="img/v2/mine-rails-960.jpg 960w, img/v2/mine-rails-1920.jpg 1920w"
                  sizes="(max-width: 760px) 94vw, 350px"
                  width="1920" height="1080" loading="lazy" decoding="async"
-                 alt="In-game screenshot: shield-bearers advance in front of the giant bore machine in the mine.">
-          </a>
-          <a class="cc-shot" href="#shot-machines">
-            <img src="img/shot-machines-960.jpg"
-                 srcset="img/shot-machines-960.jpg 960w, img/shot-machines-1920.jpg 1920w"
-                 sizes="(max-width: 760px) 94vw, 350px"
+                 alt="A robot takes cover behind a boulder beside ore rails in a tall rock hall.">
+          </figure>
+          <figure class="cc-frame">
+            <img src="img/v2/mine-dome-960.jpg"
+                 srcset="img/v2/mine-dome-960.jpg 960w, img/v2/mine-dome-1920.jpg 1920w"
+                 sizes="(max-width: 760px) 46vw, 350px"
                  width="1920" height="1080" loading="lazy" decoding="async"
-                 alt="In-game screenshot: the Rival's machines, robot dogs and troopers, attack inside the mine.">
-          </a>
-          <a class="cc-shot" href="#shot-holdouts">
-            <img src="img/shot-holdouts-960.jpg"
-                 srcset="img/shot-holdouts-960.jpg 960w, img/shot-holdouts-1920.jpg 1920w"
-                 sizes="(max-width: 760px) 94vw, 350px"
+                 alt="A barrier dome and an explosion in an industrial hall of the mine.">
+          </figure>
+          <figure class="cc-frame">
+            <img src="img/v2/mine-redhall-960.jpg"
+                 srcset="img/v2/mine-redhall-960.jpg 960w, img/v2/mine-redhall-1920.jpg 1920w"
+                 sizes="(max-width: 760px) 46vw, 350px"
                  width="1920" height="1080" loading="lazy" decoding="async"
-                 alt="In-game screenshot: human Holdouts fire sniper shots and rockets across an industrial hall.">
-          </a>
+                 alt="The squad fires into shield carriers in a red-lit room.">
+          </figure>
         </div>
       </div>
     </section>
@@ -334,7 +347,7 @@
           <h2>The facts</h2>
           <ul class="cc-keys">
             <li>Four hardpoints on every robot. All guns fire at once.</li>
-            <li>Online co-op for 1 to 4 players, with voice chat and pings.</li>
+            <li>Online co-op for 1 to 4 players, with voice chat and pings. Fully playable solo and offline.</li>
             <li>A new generated facility on every run, cleared room by room.</li>
             <li>Seven weapon types, with rare variants and mods.</li>
             <li>One robot body with your own armour parts, face and colour.</li>
@@ -345,7 +358,7 @@
           <div><dt>Players</dt><dd>1–4, online co-op</dd></div>
           <div><dt>Solo</dt><dd>Fully playable solo and offline</dd></div>
           <div><dt>Platforms</dt><dd>Windows · macOS</dd></div>
-          <div><dt>Store</dt><dd>Steam (coming soon)</dd></div>
+          <div><dt>Store</dt><dd><a href="https://store.steampowered.com/app/5357710/Chaos_Convoy/?utm_source=website&amp;utm_medium=button&amp;utm_campaign=page_open">Steam</a> (coming soon)</dd></div>
           <div><dt>Developer &amp; publisher</dt><dd>DeltaX Games</dd></div>
           <div><dt>Contact</dt><dd><a href="mailto:chaosconvoy@deltaxgames.com">chaosconvoy@deltaxgames.com</a></dd></div>
         </dl>
@@ -355,7 +368,10 @@
     <!-- ============ CALL TO ACTION ============ -->
     <section class="cc-cta">
       <div class="wrap">
-        <img class="cc-cta-logo" src="img/logo-640.png" width="640" height="330" loading="lazy" decoding="async" alt="">
+        <img class="cc-cta-logo" src="img/v2/logo-neon-640.png"
+             srcset="img/v2/logo-neon-640.png 640w, img/v2/logo-neon-1280.png 1280w"
+             sizes="(max-width: 700px) 70vw, 420px"
+             width="1280" height="583" loading="lazy" decoding="async" alt="">
         <h2>The lift is waiting</h2>
         <p class="cc-big">Chaos Convoy is coming to Steam for Windows and macOS. Developed and published by DeltaX Games.</p>
         <div class="actions cc-actions">
@@ -386,64 +402,74 @@
   </footer>
 
   <!-- ============ LIGHTBOX (CSS only, opened with :target) ============ -->
-  <div class="cc-lightbox" id="shot-pods-landing" role="dialog" aria-label="Screenshot 1 of 6">
+  <div class="cc-lightbox" id="shot-landing" role="dialog" aria-label="Screenshot 1 of 7">
     <a class="cc-lb-close" href="#screenshots" aria-label="Close picture"></a>
     <figure>
-      <img src="img/shot-pods-landing-1920.jpg" width="1920" height="1080" loading="lazy" decoding="async" alt="The four-robot squad lands in drop pods, with steam and shock domes around them.">
-      <figcaption>The squad arrives. <span>1 / 6</span></figcaption>
+      <img src="img/v2/shot-landing-1920.jpg" width="1920" height="1080" loading="lazy" decoding="async" alt="The four-robot squad stands in a row after landing.">
+      <figcaption>The squad arrives. <span>1 / 7</span></figcaption>
     </figure>
     <a class="cc-lb-nav cc-lb-prev" href="#shot-machines" aria-label="Previous picture">&#8249;</a>
-    <a class="cc-lb-nav cc-lb-next" href="#shot-rocket-blast" aria-label="Next picture">&#8250;</a>
-    <a class="cc-lb-x" href="#screenshots">Close</a>
-  </div>
-  <div class="cc-lightbox" id="shot-rocket-blast" role="dialog" aria-label="Screenshot 2 of 6">
-    <a class="cc-lb-close" href="#screenshots" aria-label="Close picture"></a>
-    <figure>
-      <img src="img/shot-rocket-blast-1920.jpg" width="1920" height="1080" loading="lazy" decoding="async" alt="A huge rocket explosion against a wall of shields.">
-      <figcaption>A rocket meets a shield wall. <span>2 / 6</span></figcaption>
-    </figure>
-    <a class="cc-lb-nav cc-lb-prev" href="#shot-pods-landing" aria-label="Previous picture">&#8249;</a>
-    <a class="cc-lb-nav cc-lb-next" href="#shot-four-players" aria-label="Next picture">&#8250;</a>
-    <a class="cc-lb-x" href="#screenshots">Close</a>
-  </div>
-  <div class="cc-lightbox" id="shot-four-players" role="dialog" aria-label="Screenshot 3 of 6">
-    <a class="cc-lb-close" href="#screenshots" aria-label="Close picture"></a>
-    <figure>
-      <img src="img/shot-four-players-1920.jpg" width="1920" height="1080" loading="lazy" decoding="async" alt="Four robots in four colours fight robot dogs and soldiers.">
-      <figcaption>Four players, sixteen guns. <span>3 / 6</span></figcaption>
-    </figure>
-    <a class="cc-lb-nav cc-lb-prev" href="#shot-rocket-blast" aria-label="Previous picture">&#8249;</a>
-    <a class="cc-lb-nav cc-lb-next" href="#shot-holdouts" aria-label="Next picture">&#8250;</a>
-    <a class="cc-lb-x" href="#screenshots">Close</a>
-  </div>
-  <div class="cc-lightbox" id="shot-holdouts" role="dialog" aria-label="Screenshot 4 of 6">
-    <a class="cc-lb-close" href="#screenshots" aria-label="Close picture"></a>
-    <figure>
-      <img src="img/shot-holdouts-1920.jpg" width="1920" height="1080" loading="lazy" decoding="async" alt="Human Holdouts with sniper and rocket fire in an industrial hall.">
-      <figcaption>The Holdouts. <span>4 / 6</span></figcaption>
-    </figure>
-    <a class="cc-lb-nav cc-lb-prev" href="#shot-four-players" aria-label="Previous picture">&#8249;</a>
     <a class="cc-lb-nav cc-lb-next" href="#shot-shields" aria-label="Next picture">&#8250;</a>
     <a class="cc-lb-x" href="#screenshots">Close</a>
   </div>
-  <div class="cc-lightbox" id="shot-shields" role="dialog" aria-label="Screenshot 5 of 6">
+  <div class="cc-lightbox" id="shot-shields" role="dialog" aria-label="Screenshot 2 of 7">
     <a class="cc-lb-close" href="#screenshots" aria-label="Close picture"></a>
     <figure>
-      <img src="img/shot-shields-1920.jpg" width="1920" height="1080" loading="lazy" decoding="async" alt="Shield-bearers in front of the giant bore machine.">
-      <figcaption>Shield-bearers at the bore machine. <span>5 / 6</span></figcaption>
+      <img src="img/v2/shot-shields-1920.jpg" width="1920" height="1080" loading="lazy" decoding="async" alt="A robot fires into enemy shield carriers.">
+      <figcaption>Shield carriers hold the line. <span>2 / 7</span></figcaption>
     </figure>
-    <a class="cc-lb-nav cc-lb-prev" href="#shot-holdouts" aria-label="Previous picture">&#8249;</a>
+    <a class="cc-lb-nav cc-lb-prev" href="#shot-landing" aria-label="Previous picture">&#8249;</a>
+    <a class="cc-lb-nav cc-lb-next" href="#shot-overseer" aria-label="Next picture">&#8250;</a>
+    <a class="cc-lb-x" href="#screenshots">Close</a>
+  </div>
+  <div class="cc-lightbox" id="shot-overseer" role="dialog" aria-label="Screenshot 3 of 7">
+    <a class="cc-lb-close" href="#screenshots" aria-label="Close picture"></a>
+    <figure>
+      <img src="img/v2/shot-overseer-1920.jpg" width="1920" height="1080" loading="lazy" decoding="async" alt="The Overseer's red pixel face gives an order.">
+      <figcaption>The Overseer gives the order. <span>3 / 7</span></figcaption>
+    </figure>
+    <a class="cc-lb-nav cc-lb-prev" href="#shot-shields" aria-label="Previous picture">&#8249;</a>
+    <a class="cc-lb-nav cc-lb-next" href="#shot-tank" aria-label="Next picture">&#8250;</a>
+    <a class="cc-lb-x" href="#screenshots">Close</a>
+  </div>
+  <div class="cc-lightbox" id="shot-tank" role="dialog" aria-label="Screenshot 4 of 7">
+    <a class="cc-lb-close" href="#screenshots" aria-label="Close picture"></a>
+    <figure>
+      <img src="img/v2/shot-tank-1920.jpg" width="1920" height="1080" loading="lazy" decoding="async" alt="A robot fires four beams at a heavy tank.">
+      <figcaption>A heavy tank blocks the way. <span>4 / 7</span></figcaption>
+    </figure>
+    <a class="cc-lb-nav cc-lb-prev" href="#shot-overseer" aria-label="Previous picture">&#8249;</a>
+    <a class="cc-lb-nav cc-lb-next" href="#shot-firefight" aria-label="Next picture">&#8250;</a>
+    <a class="cc-lb-x" href="#screenshots">Close</a>
+  </div>
+  <div class="cc-lightbox" id="shot-firefight" role="dialog" aria-label="Screenshot 5 of 7">
+    <a class="cc-lb-close" href="#screenshots" aria-label="Close picture"></a>
+    <figure>
+      <img src="img/v2/shot-firefight-1920.jpg" width="1920" height="1080" loading="lazy" decoding="async" alt="Pulse fire across a long hall.">
+      <figcaption>Pulse fire across the hall. <span>5 / 7</span></figcaption>
+    </figure>
+    <a class="cc-lb-nav cc-lb-prev" href="#shot-tank" aria-label="Previous picture">&#8249;</a>
+    <a class="cc-lb-nav cc-lb-next" href="#shot-lasers" aria-label="Next picture">&#8250;</a>
+    <a class="cc-lb-x" href="#screenshots">Close</a>
+  </div>
+  <div class="cc-lightbox" id="shot-lasers" role="dialog" aria-label="Screenshot 6 of 7">
+    <a class="cc-lb-close" href="#screenshots" aria-label="Close picture"></a>
+    <figure>
+      <img src="img/v2/shot-lasers-1920.jpg" width="1920" height="1080" loading="lazy" decoding="async" alt="A robot fires four lasers at once.">
+      <figcaption>Four lasers, one trigger. <span>6 / 7</span></figcaption>
+    </figure>
+    <a class="cc-lb-nav cc-lb-prev" href="#shot-firefight" aria-label="Previous picture">&#8249;</a>
     <a class="cc-lb-nav cc-lb-next" href="#shot-machines" aria-label="Next picture">&#8250;</a>
     <a class="cc-lb-x" href="#screenshots">Close</a>
   </div>
-  <div class="cc-lightbox" id="shot-machines" role="dialog" aria-label="Screenshot 6 of 6">
+  <div class="cc-lightbox" id="shot-machines" role="dialog" aria-label="Screenshot 7 of 7">
     <a class="cc-lb-close" href="#screenshots" aria-label="Close picture"></a>
     <figure>
-      <img src="img/shot-machines-1920.jpg" width="1920" height="1080" loading="lazy" decoding="async" alt="The Rival's machines: robot dogs and troopers.">
-      <figcaption>The Rival's machines. <span>6 / 6</span></figcaption>
+      <img src="img/v2/shot-machines-1920.jpg" width="1920" height="1080" loading="lazy" decoding="async" alt="The squad fights the Rival's machines.">
+      <figcaption>The Rival's machines. <span>7 / 7</span></figcaption>
     </figure>
-    <a class="cc-lb-nav cc-lb-prev" href="#shot-shields" aria-label="Previous picture">&#8249;</a>
-    <a class="cc-lb-nav cc-lb-next" href="#shot-pods-landing" aria-label="Next picture">&#8250;</a>
+    <a class="cc-lb-nav cc-lb-prev" href="#shot-lasers" aria-label="Previous picture">&#8249;</a>
+    <a class="cc-lb-nav cc-lb-next" href="#shot-landing" aria-label="Next picture">&#8250;</a>
     <a class="cc-lb-x" href="#screenshots">Close</a>
   </div>
 </body>
