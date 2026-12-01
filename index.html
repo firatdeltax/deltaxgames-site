@@ -15,9 +15,15 @@
   <meta property="og:title" content="DeltaX Games — Chaos Convoy">
   <meta property="og:description" content="Four robots. All guns firing. A co-op third-person shooter for one to four players, coming to Steam.">
   <meta property="og:url" content="https://deltaxgames.com/">
-  <meta property="og:image" content="https://deltaxgames.com/assets/og-image.png">
+  <meta property="og:image" content="https://deltaxgames.com/chaos-convoy/img/v2/share-capsule-1200x630.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="The Chaos Convoy logo over a squad of robots firing every gun in an orange mine.">
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://deltaxgames.com/chaos-convoy/img/v2/share-capsule-1200x630.jpg">
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="home.css?v=20261130">
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -37,25 +43,35 @@
   </header>
 
   <main id="main">
-    <div class="hero">
+    <div class="hero hero-capsule">
       <div class="wrap">
-        <div>
-          <p class="eyebrow">An upcoming game by DeltaX Games</p>
-          <h1><span>Chaos</span><span class="accent">Convoy</span></h1>
-          <p class="lede">Four robots. Every gun firing at once. One rogue AI giving the orders.</p>
-          <ul class="badges" aria-label="Game facts">
-            <li>1–4 player co-op</li>
-            <li>Solo friendly</li>
-            <li>Windows · macOS</li>
-            <li>Coming soon</li>
-          </ul>
-          <div class="actions">
-            <a class="btn btn-primary" href="https://store.steampowered.com/app/5357710/Chaos_Convoy/?utm_source=website&amp;utm_medium=button&amp;utm_campaign=page_open">Wishlist on Steam</a>
-            <a class="btn btn-primary" href="chaos-convoy/">Explore the game</a>
-            <a class="btn btn-ghost" href="press.html">Press kit</a>
-          </div>
+        <p class="eyebrow">An upcoming game by DeltaX Games</p>
+        <h1 class="home-capsule">
+          <a href="chaos-convoy/">
+            <picture>
+              <source media="(max-width: 600px)"
+                      srcset="chaos-convoy/img/v2/capsule-tall-748.jpg 748w, chaos-convoy/img/v2/capsule-tall-1122.jpg 1122w"
+                      sizes="94vw" width="1122" height="1344">
+              <img src="chaos-convoy/img/v2/capsule-1232.jpg"
+                   srcset="chaos-convoy/img/v2/capsule-800.jpg 800w, chaos-convoy/img/v2/capsule-1232.jpg 1232w, chaos-convoy/img/v2/capsule-2464.jpg 2464w"
+                   sizes="(max-width: 1160px) 94vw, 1120px"
+                   width="2464" height="1412" fetchpriority="high"
+                   alt="Chaos Convoy">
+            </picture>
+          </a>
+        </h1>
+        <div class="actions">
+          <a class="btn btn-primary" href="https://store.steampowered.com/app/5357710/Chaos_Convoy/?utm_source=website&amp;utm_medium=button&amp;utm_campaign=page_open">Wishlist on Steam</a>
+          <a class="btn btn-primary" href="chaos-convoy/">Explore the game</a>
+          <a class="btn btn-ghost" href="press.html">Press kit</a>
         </div>
-        <img class="hero-mark" src="assets/logo/logo-mark-ondark.png" alt="" width="380" height="269">
+        <p class="lede">Four robots. Every gun firing at once. One rogue AI giving the orders.</p>
+        <ul class="badges" aria-label="Game facts">
+          <li>1–4 player co-op</li>
+          <li>Solo friendly</li>
+          <li>Windows · macOS</li>
+          <li>Coming soon</li>
+        </ul>
       </div>
     </div>
     <div class="hazard" aria-hidden="true"></div>
