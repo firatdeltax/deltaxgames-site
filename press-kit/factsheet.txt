@@ -1,0 +1,33 @@
+DELTAX GAMES — PRESS KIT
+https://deltaxgames.com
+
+DEVELOPER   DeltaX Games
+GAME        Chaos Convoy (upcoming)
+GENRE       Co-op third-person shooter
+PLAYERS     1-4 online co-op; fully playable solo
+PLATFORM    Windows · macOS (Steam)
+RELEASE     To be announced
+CONTACT     firat@deltaxgames.com
+
+ABOUT THE GAME
+Chaos Convoy is a co-op third-person shooter for one to four players. You are a soldier robot of a rogue AI:
+strap on four guns, fire them all at once and fight through a generated facility, room by room.
+
+You are one of four soldier units serving the Overseer, a superintelligence that now runs humanity. Each
+deployment drops the squad from a hangar into a freshly generated industrial facility held by the human
+resistance, the Holdouts, and defended by the machines of a rival AI and their turrets. Every robot fires four
+weapons at once. Clear the facility room by room, take what falls, then return through the extraction lift, or
+don't make it back. Between runs you spend your loot in the hangar. The tone is dark satire, with no gore.
+
+ABOUT DELTAX GAMES
+DeltaX Games is an independent game studio. Fırat Sarıbaş (founder; game design and software) and Ali Barış Doğan
+(marketing and business development) are making Chaos Convoy together with freelance artists.
+
+IN THIS ZIP
+chaos-convoy/    Chaos Convoy pictures: the capsule art, the wide art without the logo, the game logo as a
+                 transparent PNG, and seven screenshots.
+logos/           DeltaX Games logos as transparent PNGs. "ondark" = white and blue, for dark backgrounds;
+                 "onlight" = black and blue, for light backgrounds. deltax-games-logo-original.png is the
+                 master on a white background.
+
+Please don't recolour, stretch or rotate the logos.

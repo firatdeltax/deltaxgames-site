@@ -1,0 +1,15 @@
+/* Press kit page only: the Chaos Convoy art and screenshot tiles. Loaded after /styles.css. */
+
+.art-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr)); gap: 18px; }
+.art-tile { margin: 0; display: flex; flex-direction: column; border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; background: var(--panel); }
+.art-tile .pic { flex: 1; display: flex; align-items: center; justify-content: center; background: #05070b; }
+.art-tile .pic img { width: 100%; height: auto; }
+.art-tile .pic.on-dark { background: var(--bg); padding: 22px; }
+.art-tile figcaption { padding: 12px 16px; display: flex; justify-content: space-between; gap: 6px 12px; flex-wrap: wrap; font-size: 0.92rem; border-top: 1px solid var(--line); }
+.art-tile figcaption a { white-space: nowrap; font-weight: 600; }
+
+/* the art row: capsule and logo side by side, the wide art under them; the first screenshot leads */
+.art-grid.art-main { grid-template-columns: 1fr 1fr; }
+.art-tile.art-wide, .art-tile.art-lead { grid-column: 1 / -1; }
+.art-tile.art-lead .pic img { aspect-ratio: 2.4 / 1; object-fit: cover; }   /* the preview crops the film bars, the download keeps them */
+@media (max-width: 700px) { .art-grid.art-main { grid-template-columns: 1fr; } }
