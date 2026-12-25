@@ -1,0 +1,32 @@
+/* The sheep game pages and their cards on the home page. Loaded after /styles.css. */
+
+.game { overflow-wrap: break-word; }
+.game-left { --orange: #ff9a2e; }
+.game-holy { --orange: #ffc53d; }
+.game-hero { padding: 24px 0 64px; text-align: center; }
+.game-hero .eyebrow { color: var(--orange); }
+.game-capsule { margin: 0 auto 26px; max-width: 960px; line-height: 0; }
+.game-capsule img { width: 100%; height: auto; border-radius: 16px; box-shadow: 0 0 0 1px var(--line), 0 30px 80px rgba(0, 0, 0, 0.6); }
+.game-hero .lede { margin: 0 auto 10px; font-weight: 700; color: var(--text); }
+.game-lede { max-width: 52ch; margin: 0 auto 26px; color: #cfd6e4; }
+.game-hero .actions, .game-hero .badges { justify-content: center; }
+.game-hero .badges { margin: 26px 0 0; }
+
+.gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(420px, 100%), 1fr)); gap: 18px; }
+.gallery figure { margin: 0; border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; background: var(--panel); }
+.gallery a { display: block; }
+.gallery a:focus-visible { outline-offset: -3px; }
+.gallery img { width: 100%; height: auto; }
+.gallery figcaption { padding: 10px 16px; font-size: 0.92rem; border-top: 1px solid var(--line); }
+
+/* home page: the smaller games under Chaos Convoy */
+.game-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(360px, 100%), 1fr)); gap: 18px; }
+.game-card { display: flex; flex-direction: column; background: var(--panel-2); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
+.game-card > a { display: block; }
+.game-card > a:focus-visible { outline-offset: -3px; }
+.game-card img { width: 100%; height: auto; }
+.game-card .body { flex: 1; display: flex; flex-direction: column; align-items: flex-start; padding: 22px 24px 24px; }
+.game-card p { color: var(--muted); }
+.game-card .badges { margin-bottom: 18px; }
+.game-card .btn { margin-top: auto; }
+.game .cards { grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); }
