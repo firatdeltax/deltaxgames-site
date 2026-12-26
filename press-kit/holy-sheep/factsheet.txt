@@ -1,0 +1,34 @@
+HOLY SHEEP: PRESS KIT
+https://deltaxgames.com/holy-sheep/
+
+DEVELOPER          DeltaX Games
+GENRE              First-person shearing and automation, cosy
+PLAYERS            1 (single player)
+PLATFORM           Windows (Steam)
+LANGUAGES          English, Turkish
+RELEASE            Coming to Steam
+PRESS              firat@deltaxgames.com
+PLAYERS' SUPPORT   support@deltaxgames.com
+
+ABOUT THE GAME
+Shear a million sheep, one by one and then by machine, to find Grandpa's golden vase.
+
+Grandpa left you a treasure map. The chest is empty. His note says the sheep must have taken it. Holy sheep,
+there are a million of them. Shear the first one by hand, sell the wool, build machines to help with the rest,
+and be polite to the Wool Union.
+
+Get Rex the dog, run automatic shearers and conveyor belts on sun, wind or petrol, weave cloth for the village
+and send up a caravan of balloons with its own shearing crews. Every sheep has its own numbered ear tag. The
+golden vase is in twenty pieces, and the last piece is on the last sheep.
+
+ABOUT DELTAX GAMES
+DeltaX Games is an independent game studio. Fırat Sarıbaş is the founder. The studio is also making Chaos
+Convoy, a co-op third-person shooter, and Left Sheep, Right Sheep.
+
+IN THIS ZIP
+capsule-art, logo, wide-art   The title picture, the game logo (transparent) and the wide picture without the logo
+screenshots/                  Pictures from the running game
+steam-sizes/                  The title picture in each Steam size
+studio-logos/                 DeltaX Games logos. ondark = for dark backgrounds, onlight = for light ones
+
+You may use these pictures in your coverage. Please don't recolour, stretch or rotate the logos.
