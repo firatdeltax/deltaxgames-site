@@ -1,0 +1,32 @@
+LEFT SHEEP, RIGHT SHEEP: PRESS KIT
+https://deltaxgames.com/left-sheep-right-sheep/
+
+DEVELOPER          DeltaX Games
+GENRE              Sheep sorting, arcade
+PLAYERS            1 (single player)
+PLATFORM           Windows (Steam)
+RELEASE            Coming to Steam
+PRESS              firat@deltaxgames.com
+PLAYERS' SUPPORT   support@deltaxgames.com
+
+ABOUT THE GAME
+Swing one gate to send each sheep to the barn or the meadow before it reaches the line.
+
+A sheep sorting game on a hill farm. Read the paint on each back and swing the gate left or right. It is a
+simple job, and for a while it goes well. Then the sheep stop helping: one sits down in the lane, one
+overtakes, one hides its paint in mud. In week two the fog comes and the signs trade places while you are
+using them.
+
+Ten farm days of about a minute each, and an endless mode that opens after the first Friday.
+
+ABOUT DELTAX GAMES
+DeltaX Games is an independent game studio. Fırat Sarıbaş is the founder. The studio is also making Chaos
+Convoy, a co-op third-person shooter, and Holy Sheep.
+
+IN THIS ZIP
+capsule-art, logo, wide-art   The title picture, the game logo (transparent) and the wide picture without the logo
+screenshots/                  Pictures from the running game
+steam-sizes/                  The title picture in each Steam size
+studio-logos/                 DeltaX Games logos. ondark = for dark backgrounds, onlight = for light ones
+
+You may use these pictures in your coverage. Please don't recolour, stretch or rotate the logos.
