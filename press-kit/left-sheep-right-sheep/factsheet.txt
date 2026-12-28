@@ -1,13 +1,12 @@
 LEFT SHEEP, RIGHT SHEEP: PRESS KIT
 https://deltaxgames.com/left-sheep-right-sheep/
 
-DEVELOPER          DeltaX Games
-GENRE              Sheep sorting, arcade
-PLAYERS            1 (single player)
-PLATFORM           Windows (Steam)
-PLANNED RELEASE    February 2027
-PRESS              firat@deltaxgames.com
-PLAYERS' SUPPORT   support@deltaxgames.com
+DEVELOPER         DeltaX Games
+GENRE             Sheep sorting, arcade
+PLAYERS           1 (single player)
+PLATFORM          Windows (Steam)
+PLANNED RELEASE   February 2027
+CONTACT           support@deltaxgames.com
 
 ABOUT THE GAME
 Swing one gate to send each sheep to the barn or the meadow before it reaches the line.
