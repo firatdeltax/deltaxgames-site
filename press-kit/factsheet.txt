@@ -7,7 +7,7 @@ GENRE       Co-op third-person shooter
 PLAYERS     1-4 online co-op; fully playable solo
 PLATFORM    Windows · macOS (Steam)
 RELEASE     Early Access, 2027 (planned)
-CONTACT     firat@deltaxgames.com
+CONTACT     support@deltaxgames.com
 
 ABOUT THE GAME
 Chaos Convoy is a co-op third-person shooter for one to four players. You are a soldier robot of a rogue AI:

@@ -1,14 +1,13 @@
 THANKS FOR A MILLION, GRANDPA!: PRESS KIT
 https://deltaxgames.com/thanks-for-a-million-grandpa/
 
-DEVELOPER          DeltaX Games
-GENRE              First-person shearing and automation, cosy
-PLAYERS            1 (single player)
-PLATFORM           Windows (Steam)
-LANGUAGES          English, Turkish
-PLANNED RELEASE    February 2027
-PRESS              firat@deltaxgames.com
-PLAYERS' SUPPORT   support@deltaxgames.com
+DEVELOPER         DeltaX Games
+GENRE             First-person shearing and automation, cosy
+PLAYERS           1 (single player)
+PLATFORM          Windows (Steam)
+LANGUAGES         English, Turkish
+PLANNED RELEASE   February 2027
+CONTACT           support@deltaxgames.com
 
 ABOUT THE GAME
 “My dear grandson, I'm leaving you a million.” “A million what, Grandpa?”
