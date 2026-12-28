@@ -1,16 +1,82 @@
-/* The sheep game pages and their cards on the home page. Loaded after /styles.css. */
+/* The game cards (home page and the foot of every game page) and the sheep game pages. Loaded after /styles.css. */
 
+/* ---------- facts of a game: players, platform, planned release ---------- */
+.game-facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(130px, 100%), 1fr)); gap: 14px 20px; margin: 0; padding: 18px 0 0; border-top: 1px solid var(--line); }
+.game-facts dt { font-family: var(--display); font-weight: 600; text-transform: uppercase; letter-spacing: 0.12em; font-size: 0.95rem; line-height: 1.4; color: var(--muted); }
+.game-facts dd { margin: 0; font-weight: 600; line-height: 1.4; color: var(--text); }
+.game-facts .date dd { color: var(--game); font-family: var(--display); font-weight: 700; font-size: 1.45rem; line-height: 1.15; }
+
+/* ---------- the big card: Chaos Convoy, across the page ---------- */
+.game-big, .game-card { --game: var(--orange); }
+.game-big {
+  --panel-2: #24170f; --line: #4a3020; --muted: #c9b19c; --text: #fbf1e7; --game: #ffb03c;
+  color: var(--text); background: #160d08; border: 1px solid var(--line); border-radius: 20px; overflow: hidden;
+  box-shadow: 0 40px 90px rgba(0, 0, 0, 0.45), 0 0 90px rgba(255, 118, 18, 0.12);
+}
+.game-big .art { position: relative; display: block; }
+.game-big .art:focus-visible { outline-offset: -4px; }
+.game-big .art img { width: 100%; }
+.game-big .art::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to bottom, transparent 45%, rgba(22, 13, 8, 0.55) 78%, #160d08 100%), linear-gradient(to right, rgba(22, 13, 8, 0.6), transparent 45%); }
+.game-big .body { position: relative; padding: 0 40px 40px; }
+.game-big h3 { margin: -132px 0 16px; line-height: 0; }
+.game-big h3 img { width: 380px; filter: drop-shadow(0 14px 26px rgba(0, 0, 0, 0.75)); }
+.game-big .text { display: grid; grid-template-columns: 1fr 1.35fr; gap: 8px 48px; align-items: start; margin-bottom: 26px; }
+.game-big .text p { margin: 0; }
+.game-big .pitch { font-family: var(--display); font-weight: 700; text-transform: uppercase; font-size: clamp(2.2rem, 4.4vw, 3.2rem); line-height: 0.98; }
+.game-big .pitch span { display: block; color: var(--game); }
+.game-big .shots { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin: 0 0 26px; padding: 0; list-style: none; }
+.game-big .shots img { width: 100%; border-radius: 10px; box-shadow: 0 0 0 1px var(--line); }
+.game-big .foot { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 24px 40px; padding-top: 22px; border-top: 1px solid var(--line); }
+.game-big .game-facts { flex: 1 1 480px; padding: 0; border: 0; }
+.game-big .btn-primary { background: linear-gradient(180deg, #ffd650, #ff9318); color: #2a1100; }
+.game-big .btn-primary:hover { filter: brightness(1.1); }
+.game-big .btn-ghost { border-color: #6a4730; }
+.game-big .btn-ghost:hover { border-color: #ff8a1f; }
+
+/* ---------- the smaller cards ---------- */
+.game-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(360px, 100%), 1fr)); gap: 24px; }
+.game-big + .game-cards { margin-top: 24px; }
+.game-card { display: flex; flex-direction: column; background: var(--panel-2); border: 1px solid var(--line); border-radius: 20px; overflow: hidden; }
+.game-card > a { display: block; }
+.game-card > a:focus-visible { outline-offset: -4px; }
+.game-card img { width: 100%; }
+.game-card .body { flex: 1; display: flex; flex-direction: column; align-items: flex-start; padding: 24px 28px 28px; }
+.game-card h3 { font-size: 1.9rem; line-height: 1.02; }
+.game-card p { color: var(--muted); }
+.game-card .pitch { color: var(--text); font-weight: 700; margin-bottom: 0.6em; }
+.game-card .game-facts { width: 100%; margin-top: auto; }
+.game-card .actions { margin-top: 22px; }
+.game-big .kind, .game-card .kind { margin: 0 0 6px; color: var(--game); font-family: var(--display); font-weight: 600; text-transform: uppercase; letter-spacing: 0.12em; font-size: 1rem; line-height: 1.4; }
+.is-convoy { --game: #ffb03c; }
+.is-left { --game: #ff9a2e; }
+.is-grandpa { --game: #ffc53d; }
+.more-games h2 { margin-bottom: 28px; }
+.more-games .all { margin: 26px 0 0; }
+
+/* ---------- sheep game pages ---------- */
 .game { overflow-wrap: break-word; }
 .game-left { --orange: #ff9a2e; }
 .game-holy { --orange: #ffc53d; }
-.game-hero { padding: 24px 0 64px; text-align: center; }
-.game-hero .eyebrow { color: var(--orange); }
-.game-capsule { margin: 0 auto 26px; max-width: 960px; line-height: 0; }
-.game-capsule img { width: 100%; height: auto; border-radius: 16px; box-shadow: 0 0 0 1px var(--line), 0 30px 80px rgba(0, 0, 0, 0.6); }
-.game-hero .lede { margin: 0 auto 10px; font-weight: 700; color: var(--text); }
-.game-lede { max-width: 52ch; margin: 0 auto 26px; color: #cfd6e4; }
+.game-hero { position: relative; isolation: isolate; padding: 28px 0 64px; text-align: center; background: center top / cover no-repeat; }
+.game-left .game-hero { background-image: url("left-sheep-right-sheep/img/farm-1600.jpg"); }
+.game-holy .game-hero { background-image: url("thanks-for-a-million-grandpa/img/farm-1600.jpg"); }
+.game-hero::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(to bottom, rgba(11, 14, 20, 0.3) 0%, rgba(11, 14, 20, 0.5) 45%, rgba(11, 14, 20, 0.9) 72%, var(--bg) 100%); }
+.game-capsule { margin: 0 auto 26px; width: min(100%, 960px, max(560px, calc((100vh - 330px) * 1.745))); line-height: 0; }
+.game-capsule img { width: 100%; height: auto; border-radius: 16px; box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.25), 0 30px 80px rgba(0, 0, 0, 0.6); }
+.game-hero .lede { max-width: none; margin: 0 auto 10px; font-weight: 700; color: var(--text); }
+.game-lede { max-width: 52ch; margin: 0 auto 26px; color: #dfe5ef; }
 .game-hero .actions, .game-hero .badges { justify-content: center; }
 .game-hero .badges { margin: 26px 0 0; }
+.game-hero .badges li { background: rgba(11, 14, 20, 0.8); color: #cfd6e4; }
+.game-hero .badges .date { border-color: var(--orange); color: var(--orange); }
+.game-hero .btn-soon { background: rgba(11, 14, 20, 0.6); border-color: #6b7690; color: #cfd6e4; }
+.game-hero .btn-ghost { background: rgba(11, 14, 20, 0.6); border-color: #6b7690; }
+.game .cards { grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); }
+@media (min-width: 1000px) {                        /* five cards: three, then two wider ones, so no hole is left */
+  .game .cards { grid-template-columns: repeat(6, 1fr); }
+  .game .card { grid-column: span 2; }
+  .game .card:nth-child(n + 4) { grid-column: span 3; }
+}
 
 .gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(420px, 100%), 1fr)); gap: 18px; }
 .gallery figure { margin: 0; border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; background: var(--panel); }
@@ -19,14 +85,29 @@
 .gallery img { width: 100%; height: auto; }
 .gallery figcaption { padding: 10px 16px; font-size: 0.92rem; border-top: 1px solid var(--line); }
 
-/* home page: the smaller games under Chaos Convoy */
-.game-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(360px, 100%), 1fr)); gap: 18px; }
-.game-card { display: flex; flex-direction: column; background: var(--panel-2); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
-.game-card > a { display: block; }
-.game-card > a:focus-visible { outline-offset: -3px; }
-.game-card img { width: 100%; height: auto; }
-.game-card .body { flex: 1; display: flex; flex-direction: column; align-items: flex-start; padding: 22px 24px 24px; }
-.game-card p { color: var(--muted); }
-.game-card .badges { margin-bottom: 18px; }
-.game-card .btn { margin-top: auto; }
-.game .cards { grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); }
+/* ---------- smaller screens ---------- */
+@media (max-width: 860px) {
+  .game-big .body { padding: 0 24px 28px; }
+  .game-big h3 { margin-top: -84px; }
+  .game-big h3 img { width: 280px; }
+  .game-big .text { grid-template-columns: 1fr; gap: 12px; }
+}
+@media (max-width: 600px) {
+  .game-big .art::after { display: none; }        /* phones get the tall picture, which has the logo in it */
+  .game-big .body { padding: 22px 20px 24px; }
+  .game-big h3 { margin: 0 0 10px; font-size: 2.2rem; line-height: 1; }
+  .game-big h3 img { display: none; }
+  .game-big .shots { grid-template-columns: 1fr 1fr; gap: 10px; }
+  .game-big .shots li:first-child { grid-column: 1 / -1; }
+  .game-big .foot .actions { width: 100%; }
+  .game-card .body { padding: 20px 20px 24px; }
+  .game-card h3 { font-size: 1.75rem; }
+  .game-facts { grid-template-columns: 1fr; gap: 10px; }
+  .game-card .actions, .game-hero .actions { width: 100%; }
+  .game-left .game-hero { background-image: url("left-sheep-right-sheep/img/farm-tall-720.jpg"); }
+  .game-holy .game-hero { background-image: url("thanks-for-a-million-grandpa/img/farm-tall-720.jpg"); }
+  .game-hero { padding: 18px 0 48px; }
+  .game-hero::before { background: linear-gradient(to bottom, rgba(11, 14, 20, 0.3) 0%, rgba(11, 14, 20, 0.45) 45%, rgba(11, 14, 20, 0.9) 62%, var(--bg) 100%); }
+  .game-capsule { width: 100%; }
+}
+@media (min-width: 601px) { .game-big h3 span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; } }

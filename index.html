@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>DeltaX Games — Chaos Convoy</title>
-  <meta name="description" content="DeltaX Games is an independent game studio. Our upcoming game, Chaos Convoy, is a co-op third-person shooter for one to four players, coming to Steam. Also from us: Left Sheep, Right Sheep and Thanks for a Million, Grandpa!">
+  <title>DeltaX Games | An independent game studio</title>
+  <meta name="description" content="DeltaX Games is an independent game studio. See our games and their planned release dates, the press kit and how to reach us.">
   <meta name="theme-color" content="#0b0e14">
   <link rel="canonical" href="https://deltaxgames.com/">
   <link rel="icon" href="favicon.ico" sizes="any">
@@ -12,31 +12,29 @@
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="DeltaX Games">
-  <meta property="og:title" content="DeltaX Games — Chaos Convoy">
-  <meta property="og:description" content="Four robots. All guns firing. A co-op third-person shooter for one to four players, coming to Steam.">
+  <meta property="og:title" content="DeltaX Games">
+  <meta property="og:description" content="An independent game studio. See our games and their planned release dates.">
   <meta property="og:url" content="https://deltaxgames.com/">
-  <meta property="og:image" content="https://deltaxgames.com/chaos-convoy/img/v2/share-capsule-1200x630.jpg">
-  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image" content="https://deltaxgames.com/assets/share-studio-1200x630.png">
+  <meta property="og:image:type" content="image/png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="The Chaos Convoy logo over a squad of robots firing every gun in an orange mine.">
+  <meta property="og:image:alt" content="The DeltaX Games logo and the words An independent game studio.">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:image" content="https://deltaxgames.com/chaos-convoy/img/v2/share-capsule-1200x630.jpg">
-  <link rel="stylesheet" href="styles.css">
-  <link rel="stylesheet" href="home.css?v=20261130">
-  <link rel="stylesheet" href="games.css?v=20261225">
+  <meta name="twitter:image" content="https://deltaxgames.com/assets/share-studio-1200x630.png">
+  <link rel="preload" href="chaos-convoy/fonts/BarlowCondensed-Bold.woff" as="font" type="font/woff" crossorigin>
+  <link rel="stylesheet" href="styles.css?v=20261228b">
+  <link rel="stylesheet" href="games.css?v=20261228b">
+  <link rel="stylesheet" href="home.css?v=20261228b">
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
 
   <header class="site-header">
     <div class="wrap">
-      <a class="brand" href="index.html"><img src="assets/logo/logo-wordmark-ondark.png" alt="DeltaX Games" width="143" height="40"></a>
+      <a class="brand" href="./"><img src="assets/logo/logo-wordmark-ondark.png" alt="DeltaX Games, home" width="143" height="40"></a>
       <nav class="nav" aria-label="Main">
-        <a href="chaos-convoy/">Chaos Convoy</a>
-        <a href="#game">The game</a>
-        <a href="#world">The world</a>
-        <a href="#more-games">Sheep games</a>
+        <a href="#games">Games</a>
         <a href="#studio">Studio</a>
         <a href="press.html">Press kit</a>
         <a href="#contact">Contact</a>
@@ -44,146 +42,127 @@
     </div>
   </header>
 
+  <!-- A new game needs: one card in the Games section below, its own page, a part in press.html and a line in sitemap.xml.
+       The headline, the studio text and the page description name no games on purpose, so they stay as they are. -->
   <main id="main">
-    <div class="hero hero-capsule">
+    <div class="studio-hero">
       <div class="wrap">
-        <p class="eyebrow">An upcoming game by DeltaX Games</p>
-        <h1 class="home-capsule">
-          <a href="chaos-convoy/">
-            <picture>
-              <source media="(max-width: 600px)"
-                      srcset="chaos-convoy/img/v2/capsule-tall-748.jpg 748w, chaos-convoy/img/v2/capsule-tall-1122.jpg 1122w"
-                      sizes="94vw" width="1122" height="1344">
-              <img src="chaos-convoy/img/v2/capsule-1232.jpg"
-                   srcset="chaos-convoy/img/v2/capsule-800.jpg 800w, chaos-convoy/img/v2/capsule-1232.jpg 1232w, chaos-convoy/img/v2/capsule-2464.jpg 2464w"
-                   sizes="(max-width: 1160px) 94vw, 1120px"
-                   width="2464" height="1412" fetchpriority="high"
-                   alt="Chaos Convoy">
-            </picture>
-          </a>
-        </h1>
-        <div class="actions">
-          <a class="btn btn-primary" href="https://store.steampowered.com/app/5357710/Chaos_Convoy/?utm_source=website&amp;utm_medium=button&amp;utm_campaign=page_open">Wishlist on Steam</a>
-          <a class="btn btn-primary" href="chaos-convoy/">Explore the game</a>
-          <a class="btn btn-ghost" href="press.html">Press kit</a>
+        <div>
+          <p class="eyebrow">DeltaX Games</p>
+          <h1>An independent game studio</h1>
+          <p class="lede">We make and publish our own games.</p>
         </div>
-        <p class="lede">Four robots. Every gun firing at once. One rogue AI giving the orders.</p>
-        <ul class="badges" aria-label="Game facts">
-          <li>1–4 player co-op</li>
-          <li>Solo friendly</li>
-          <li>Windows · macOS</li>
-          <li>Coming soon</li>
-        </ul>
+        <img src="assets/logo/logo-mark-ondark.png" alt="" width="560" height="397">
       </div>
     </div>
-    <div class="hazard" aria-hidden="true"></div>
 
-    <section id="game">
+    <section id="games">
       <div class="wrap">
-        <p class="kicker">The game</p>
-        <h2>Strap on four guns. Fire them all.</h2>
-        <p class="intro">Chaos Convoy is a third-person co-op shooter for one to four players. You are a soldier robot in the service of a rogue superintelligence, the Overseer. Deploy from your hangar into a facility held by the human resistance, clear it room by room, then ride the lift home, or go down fighting.</p>
-        <div class="cards">
-          <article class="card">
-            <span class="num" aria-hidden="true">01</span>
-            <h3>All four guns, all at once</h3>
-            <p>Every robot carries four weapons and they all fire together. The whole screen is bullets, and everything that dies pays you.</p>
-          </article>
-          <article class="card">
-            <span class="num" aria-hidden="true">02</span>
-            <h3>A squad of four, or just you</h3>
-            <p>Play online with up to three friends. Solo is a complete way to play, not a lonely one.</p>
-          </article>
-          <article class="card">
-            <span class="num" aria-hidden="true">03</span>
-            <h3>A new facility every deployment</h3>
-            <p>Each run is generated, so the rooms and routes change. Come back to the hangar, spend what you earned and go again.</p>
-          </article>
-          <article class="card">
-            <span class="num" aria-hidden="true">04</span>
-            <h3>A rogue AI with a sense of humour</h3>
-            <p>The Overseer delivers monstrous orders politely, and it is funniest when it is being reassuring. Dark satire, no gore.</p>
-          </article>
-        </div>
-      </div>
-    </section>
+        <h2>Our games</h2>
 
-    <section id="world" class="band">
-      <div class="wrap">
-        <p class="kicker">The world</p>
-        <h2>Industry kept working after we left</h2>
-        <p class="intro">Humanity's facilities now run under the Overseer. You will fight the Holdouts, the human resistance; the machines of a rival AI; and the automated turrets that hold the ground between them.</p>
-        <div class="cards">
-          <article class="card">
-            <h3>The Holdouts</h3>
-            <p>The human resistance. Machine gunners, snipers, shield-bearers and rocketmen who would rather you left their facilities alone.</p>
-          </article>
-          <article class="card">
-            <h3>The Rival's machines</h3>
-            <p>Troopers, commandos, robot dogs and heavy tanks, fielded by a second rogue AI that wants the same facilities you do.</p>
-          </article>
-          <article class="card">
-            <h3>The turrets</h3>
-            <p>Double-gun and laser turrets that cover the routes between rooms, and do not care whose side you are on.</p>
-          </article>
-        </div>
-      </div>
-    </section>
+        <article class="game-big" id="chaos-convoy">
+          <span id="game"></span><span id="world"></span>
+          <a class="art" href="chaos-convoy/">
+            <picture>
+              <source media="(max-width: 600px)" srcset="chaos-convoy/img/v2/capsule-tall-748.jpg" width="748" height="896">
+              <img src="chaos-convoy/img/v2/wide-1200.jpg" srcset="chaos-convoy/img/v2/wide-1200.jpg 1200w, chaos-convoy/img/v2/wide-2400.jpg 2400w" sizes="(max-width: 1120px) 94vw, 1080px" width="2400" height="775" fetchpriority="high" alt="Chaos Convoy: a squad of robots fires every gun at once in an orange mine.">
+            </picture>
+          </a>
+          <div class="body">
+            <h3><img src="chaos-convoy/img/v2/logo-neon-640.png" srcset="chaos-convoy/img/v2/logo-neon-640.png 640w, chaos-convoy/img/v2/logo-neon-1280.png 1280w" sizes="380px" width="1280" height="583" alt=""><span>Chaos Convoy</span></h3>
+            <p class="kind">Co-op third-person shooter</p>
+            <div class="text">
+              <p class="pitch">Four guns. <span>One trigger.</span></p>
+              <p>You are a robot soldier, and your boss is a rogue AI called the Overseer. Your robot mounts a gun on each arm and each shoulder and fires all four at once. Clear a facility that is new on every run, room by room, alone or with up to three friends. Then ride the lift home and mount something bigger.</p>
+            </div>
+            <ul class="shots" aria-label="Chaos Convoy screenshots">
+              <li><img src="chaos-convoy/img/v2/shot-firefight-960.jpg" width="960" height="540" loading="lazy" decoding="async" alt="A robot fires four guns down a long hall."></li>
+              <li><img src="chaos-convoy/img/v2/robots-lineup-960.jpg" width="960" height="540" loading="lazy" decoding="async" alt="Four robots in violet, pink, cyan and orange, each with its own guns."></li>
+              <li><img src="chaos-convoy/img/v2/shot-overseer-960.jpg" width="960" height="540" loading="lazy" decoding="async" alt="The Overseer's red pixel face gives an order."></li>
+            </ul>
+            <div class="foot">
+              <dl class="game-facts">
+                <div><dt>Players</dt><dd>1 to 4, online co-op or solo</dd></div>
+                <div><dt>Platform</dt><dd>Windows and macOS (Steam)</dd></div>
+                <div class="date"><dt>Planned release</dt><dd>Early Access, 2027</dd></div>
+              </dl>
+              <div class="actions">
+                <a class="btn btn-primary" href="https://store.steampowered.com/app/5357710/Chaos_Convoy/?utm_source=website&amp;utm_medium=button&amp;utm_campaign=page_open">Wishlist on Steam</a>
+                <a class="btn btn-ghost" href="chaos-convoy/">See the game<span class="sr">: Chaos Convoy</span></a>
+              </div>
+            </div>
+          </div>
+        </article>
 
-    <section id="more-games">
-      <div class="wrap">
-        <p class="kicker">Also from the studio</p>
-        <h2>Two games about sheep</h2>
-        <p class="intro">Smaller games for one player, with a lot of wool.</p>
-        <div class="game-cards">
-          <article class="game-card">
-            <a href="left-sheep-right-sheep/"><img src="left-sheep-right-sheep/img/capsule-800.jpg" srcset="left-sheep-right-sheep/img/capsule-800.jpg 800w, left-sheep-right-sheep/img/capsule-1232.jpg 1232w" sizes="(max-width: 800px) 92vw, 540px" width="1232" height="706" loading="lazy" alt="The Left Sheep, Right Sheep title above sheep with blue and orange paint on their backs."></a>
+        <div class="game-cards" id="more-games">
+          <article class="game-card is-left" id="left-sheep-right-sheep">
+            <a href="left-sheep-right-sheep/"><img src="left-sheep-right-sheep/img/capsule-800.jpg" srcset="left-sheep-right-sheep/img/capsule-800.jpg 800w, left-sheep-right-sheep/img/capsule-1232.jpg 1232w" sizes="(max-width: 800px) 92vw, 528px" width="1232" height="706" loading="lazy" alt="The Left Sheep, Right Sheep title above sheep with blue and orange paint on their backs."></a>
             <div class="body">
+              <p class="kind">Sheep sorting</p>
               <h3>Left Sheep, Right Sheep</h3>
-              <p>Blue spot: barn. Orange stripe: meadow. You have one gate and a long line of sheep.</p>
-              <ul class="badges" aria-label="Left Sheep, Right Sheep facts">
-                <li>Single player</li>
-                <li>Windows</li>
-                <li>Coming to Steam</li>
-              </ul>
-              <a class="btn btn-ghost" href="left-sheep-right-sheep/">Explore Left Sheep, Right Sheep</a>
+              <p class="pitch">Blue spot: barn. Orange stripe: meadow.</p>
+              <p>You have one gate and a long line of sheep. Read the paint on each back and swing the gate left or right. It is a simple job, until one sheep sits down in the lane, one hides its paint in mud and the signs trade places while you are using them. Ten farm days, about a minute each, and then an endless mode.</p>
+              <dl class="game-facts">
+                <div><dt>Players</dt><dd>1 (single player)</dd></div>
+                <div><dt>Platform</dt><dd>Windows (Steam)</dd></div>
+                <div class="date"><dt>Planned release</dt><dd>February 2027</dd></div>
+              </dl>
+              <div class="actions">
+                <a class="btn btn-ghost" href="left-sheep-right-sheep/">See the game<span class="sr">: Left Sheep, Right Sheep</span></a>
+                <!-- When the Steam page is live, replace the "Coming soon" line below with this link:
+                <a class="btn btn-primary" href="https://store.steampowered.com/app/5944410/?utm_source=website&amp;utm_medium=home_page">Wishlist on Steam</a>
+                -->
+                <span class="btn btn-soon">Coming soon to Steam</span>
+              </div>
             </div>
           </article>
-          <article class="game-card">
-            <a href="thanks-for-a-million-grandpa/"><img src="thanks-for-a-million-grandpa/img/capsule-800.jpg" srcset="thanks-for-a-million-grandpa/img/capsule-800.jpg 800w, thanks-for-a-million-grandpa/img/capsule-1232.jpg 1232w" sizes="(max-width: 800px) 92vw, 540px" width="1232" height="706" loading="lazy" alt="The title over a very woolly sheep, with a pair of shears cutting a first strip."></a>
+
+          <article class="game-card is-grandpa" id="thanks-for-a-million-grandpa">
+            <a href="thanks-for-a-million-grandpa/"><img src="thanks-for-a-million-grandpa/img/capsule-800.jpg" srcset="thanks-for-a-million-grandpa/img/capsule-800.jpg 800w, thanks-for-a-million-grandpa/img/capsule-1232.jpg 1232w" sizes="(max-width: 800px) 92vw, 528px" width="1232" height="706" loading="lazy" alt="The title over a very woolly sheep, with a pair of shears cutting a first strip."></a>
             <div class="body">
+              <p class="kind">First-person sheep shearing</p>
               <h3>Thanks for a Million, Grandpa!</h3>
-              <p>Grandpa's treasure is hidden in the wool. Shear the first sheep by hand, then build machines for the other 999,999.</p>
-              <ul class="badges" aria-label="Thanks for a Million, Grandpa! facts">
-                <li>Single player</li>
-                <li>Windows</li>
-                <li>Coming to Steam</li>
-              </ul>
-              <a class="btn btn-ghost" href="thanks-for-a-million-grandpa/">See the game</a>
+              <p class="pitch">“My dear grandson, I'm leaving you a million.” “A million what, Grandpa?”</p>
+              <p>A million sheep. Shear the first one by hand and sell the wool, then build automatic shearers and conveyor belts for the other 999,999. Be polite to the Wool Union. Somewhere in all that wool is Grandpa's golden vase, in twenty pieces, and the last piece is on the last sheep.</p>
+              <dl class="game-facts">
+                <div><dt>Players</dt><dd>1 (single player)</dd></div>
+                <div><dt>Platform</dt><dd>Windows (Steam)</dd></div>
+                <div class="date"><dt>Planned release</dt><dd>February 2027</dd></div>
+              </dl>
+              <div class="actions">
+                <a class="btn btn-ghost" href="thanks-for-a-million-grandpa/">See the game<span class="sr">: Thanks for a Million, Grandpa!</span></a>
+                <!-- When the Steam page is live, replace the "Coming soon" line below with this link:
+                <a class="btn btn-primary" href="https://store.steampowered.com/app/5944430/?utm_source=website&amp;utm_medium=home_page">Wishlist on Steam</a>
+                -->
+                <span class="btn btn-soon">Coming soon to Steam</span>
+              </div>
             </div>
           </article>
         </div>
+        <p class="games-note">Release dates are plans and can change.</p>
       </div>
     </section>
 
-    <section id="studio">
+    <section id="studio" class="band">
       <div class="wrap two">
         <div>
           <p class="kicker">The studio</p>
           <h2>DeltaX Games</h2>
+          <p class="intro" style="margin-bottom:0">DeltaX Games is an independent game studio. We work with freelance artists and publish our games ourselves.</p>
         </div>
-        <div>
-          <p>DeltaX Games is an independent game studio. Fırat Sarıbaş (founder; game design and software) and Ali Barış Doğan (marketing and business development) are making Chaos Convoy together with freelance artists.</p>
-        </div>
+        <ul class="people" aria-label="People">
+          <li><strong>Fırat Sarıbaş</strong> Founder. Game design and software.</li>
+          <li><strong>Ali Barış Doğan</strong> Marketing and business development.</li>
+        </ul>
       </div>
     </section>
 
-    <section id="contact" class="band">
+    <section id="contact">
       <div class="wrap two">
         <div>
           <p class="kicker">Contact</p>
           <h2>Say hello</h2>
-          <p class="intro" style="margin-bottom:0">Press, partners, playtesters, or just curious? Write to us.</p>
+          <p class="intro" style="margin-bottom:0">Press, partners, playtesters, or just curious? Write to us. For help with a game, use the address on that game's page.</p>
         </div>
         <div class="contact-box">
           <p class="mail"><a href="mailto:firat@deltaxgames.com">firat@deltaxgames.com</a></p>
@@ -201,6 +180,7 @@
         <span>© 2026 DeltaX Games</span>
       </div>
       <nav aria-label="Footer">
+        <a href="#games">Games</a>
         <a href="press.html">Press kit</a>
         <a href="privacy.html">Privacy</a>
         <a href="mailto:firat@deltaxgames.com">Contact</a>

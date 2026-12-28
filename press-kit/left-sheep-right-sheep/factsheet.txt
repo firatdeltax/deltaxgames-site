@@ -5,7 +5,7 @@ DEVELOPER          DeltaX Games
 GENRE              Sheep sorting, arcade
 PLAYERS            1 (single player)
 PLATFORM           Windows (Steam)
-RELEASE            Coming to Steam
+PLANNED RELEASE    February 2027
 PRESS              firat@deltaxgames.com
 PLAYERS' SUPPORT   support@deltaxgames.com
 
@@ -20,8 +20,7 @@ using them.
 Ten farm days of about a minute each, and an endless mode that opens after the first Friday.
 
 ABOUT DELTAX GAMES
-DeltaX Games is an independent game studio. Fırat Sarıbaş is the founder. The studio is also making Chaos
-Convoy, a co-op third-person shooter, and Thanks for a Million, Grandpa!
+DeltaX Games is an independent game studio. Fırat Sarıbaş is the founder. The studio publishes its own games.
 
 IN THIS ZIP
 capsule-art, logo, wide-art   The title picture, the game logo (transparent) and the wide picture without the logo
