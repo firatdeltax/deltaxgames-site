@@ -1,11 +1,9 @@
-/* Chaos Convoy product page. Loaded after /styles.css; every rule is scoped to body.cc or a cc- class.
+/* Chaos Convoy product page. Loaded after /styles.css and /games.css; every rule is scoped to body.cc or a cc- class.
    Colours follow the capsule art: warm mine browns, capsule orange and yellow, the logo's cyan.
-   No scripts, no third-party requests. Fonts: Barlow and Barlow Condensed (SIL OFL 1.1, see fonts/OFL.txt). */
+   No scripts, no third-party requests. Fonts: Barlow and Barlow Condensed (SIL OFL 1.1, see fonts/OFL.txt); the Condensed one is loaded in /styles.css. */
 
 @font-face { font-family: "Barlow"; font-weight: 500; font-style: normal; font-display: swap; src: url("fonts/Barlow-Medium.woff") format("woff"); }
 @font-face { font-family: "Barlow"; font-weight: 600 700; font-style: normal; font-display: swap; src: url("fonts/Barlow-SemiBold.woff") format("woff"); }
-@font-face { font-family: "Barlow Condensed"; font-weight: 600; font-style: normal; font-display: swap; src: url("fonts/BarlowCondensed-SemiBold.woff") format("woff"); }
-@font-face { font-family: "Barlow Condensed"; font-weight: 700 900; font-style: normal; font-display: swap; src: url("fonts/BarlowCondensed-Bold.woff") format("woff"); }
 
 .cc {
   /* the shared stylesheet's colours, warmed */
@@ -33,6 +31,7 @@
 }
 .cc a { color: var(--blue); }
 .cc a:hover { color: #a5f2ff; }
+.cc a.skip { color: #fff; }
 .cc :focus-visible { outline-color: var(--yellow); }
 .cc strong { font-weight: 600; color: #fff; }
 
@@ -40,7 +39,10 @@
 .cc .site-header { padding: 16px 0; border-bottom: 1px solid rgba(255, 150, 60, 0.18); }
 .cc .nav a { color: var(--text); }
 .cc .nav a:hover { color: #fff; border-bottom-color: var(--yellow); }
-.cc .nav a[aria-current="page"] { border-bottom-color: var(--orange); }
+.cc .nav a[aria-current] { border-bottom-color: var(--orange); }
+.cc .subnav { border-color: rgba(255, 150, 60, 0.18); }
+.cc .subnav a { color: var(--muted); }
+.cc .subnav a:hover { color: var(--text); }
 
 /* ---------- type ---------- */
 .cc h2 {
@@ -83,7 +85,7 @@
 }
 .cc-hero-body { max-width: 1220px; text-align: center; }
 /* as wide as the window allows while the Wishlist button stays on the first screen */
-.cc-capsule { margin: 0 auto 24px; width: min(100%, 1180px, max(640px, calc((100vh - 220px) * 1.745))); line-height: 0; }
+.cc-capsule { margin: 0 auto 24px; width: min(100%, 1180px, max(640px, calc((100vh - 275px) * 1.745))); line-height: 0; }
 .cc-capsule img {
   width: 100%; height: auto; border-radius: 16px; background: #3a1d0e;
   box-shadow: 0 0 0 1px rgba(255, 176, 90, 0.4), 0 30px 80px rgba(0, 0, 0, 0.65), 0 0 90px rgba(255, 118, 18, 0.24);

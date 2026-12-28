@@ -1,4 +1,4 @@
-/* Press kit page only: the Chaos Convoy art and screenshot tiles. Loaded after /styles.css. */
+/* Press kit page only: art and screenshot tiles, jump links and spacing. Loaded after /styles.css. */
 
 .art-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr)); gap: 18px; }
 .art-tile { margin: 0; display: flex; flex-direction: column; border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; background: var(--panel); }
@@ -13,3 +13,11 @@
 .art-tile.art-wide, .art-tile.art-lead { grid-column: 1 / -1; }
 .art-tile.art-lead .pic img { aspect-ratio: 2.4 / 1; object-fit: cover; }   /* the preview crops the film bars, the download keeps them */
 @media (max-width: 700px) { .art-grid.art-main { grid-template-columns: 1fr; } }
+
+/* links to each game at the top, and the space around the tables, kits and sub-headings */
+.press-jump ul { display: flex; flex-wrap: wrap; gap: 10px; margin: 0; padding: 0; list-style: none; }
+.press-jump a { display: block; padding: 9px 16px; border: 1px solid var(--line); border-radius: 999px; background: var(--panel); color: var(--text); font-size: 0.95rem; font-weight: 600; text-decoration: none; }
+.press-jump a:hover { border-color: var(--blue); }
+.page h2 { margin-top: 72px; font-size: clamp(2.1rem, 5vw, 3rem); }
+.page h3 { margin: 44px 0 14px; }
+.kit { margin: 22px 0 28px; }

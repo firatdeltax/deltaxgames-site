@@ -1,16 +1,18 @@
-HOLY SHEEP: PRESS KIT
-https://deltaxgames.com/holy-sheep/
+THANKS FOR A MILLION, GRANDPA!: PRESS KIT
+https://deltaxgames.com/thanks-for-a-million-grandpa/
 
 DEVELOPER          DeltaX Games
 GENRE              First-person shearing and automation, cosy
 PLAYERS            1 (single player)
 PLATFORM           Windows (Steam)
 LANGUAGES          English, Turkish
-RELEASE            Coming to Steam
+PLANNED RELEASE    February 2027
 PRESS              firat@deltaxgames.com
 PLAYERS' SUPPORT   support@deltaxgames.com
 
 ABOUT THE GAME
+“My dear grandson, I'm leaving you a million.” “A million what, Grandpa?”
+
 Shear a million sheep, one by one and then by machine, to find Grandpa's golden vase.
 
 Grandpa left you a treasure map. The chest is empty. His note says the sheep must have taken it. Holy sheep,
@@ -22,8 +24,7 @@ and send up a caravan of balloons with its own shearing crews. Every sheep has i
 golden vase is in twenty pieces, and the last piece is on the last sheep.
 
 ABOUT DELTAX GAMES
-DeltaX Games is an independent game studio. Fırat Sarıbaş is the founder. The studio is also making Chaos
-Convoy, a co-op third-person shooter, and Left Sheep, Right Sheep.
+DeltaX Games is an independent game studio. Fırat Sarıbaş is the founder. The studio publishes its own games.
 
 IN THIS ZIP
 capsule-art, logo, wide-art   The title picture, the game logo (transparent) and the wide picture without the logo
