@@ -79,6 +79,20 @@ test('insan: herkes okur, yalnızca yönetici plan yazar, finans bozulmadı', as
   assert.equal(await call(e, 'PUT', '/int/api/accounts/a1', editor, { data: {} }), 403);               // eskisi gibi
 });
 
+test('scenarios: izinli herkes yazar ve siler, çakışma 409, servis anahtarı giremez', async () => {
+  const e = env();
+  const editor = await jwt({ email: 'friend@example.com' });
+  const svc = await jwt({ common_name: 'ABC123.access', type: 'app' });
+  assert.equal(await call(e, 'GET', '/int/api/scenarios'), 401);
+  assert.equal(await call(e, 'POST', '/int/api/scenarios', editor, { data: { name: 'A' } }), 201);
+  assert.equal(await call(e, 'PUT', '/int/api/scenarios/s1', editor, { data: { name: 'B' } }), 200);
+  assert.equal(await call(e, 'PUT', '/int/api/scenarios/s1', editor, { data: { name: 'C' }, if_version: 1 }), 200);
+  assert.equal(await call(e, 'PUT', '/int/api/scenarios/s1', editor, { data: { name: 'D' }, if_version: 1 }), 409);
+  assert.equal(await call(e, 'GET', '/int/api/scenarios', svc), 403);
+  assert.equal(await call(e, 'PUT', '/int/api/scenarios/s1', svc, { data: {} }), 403);
+  assert.equal(await call(e, 'DELETE', '/int/api/scenarios/s1', editor), 200);
+});
+
 test('servis anahtarı: yalnızca plan/current GET ve PUT', async () => {
   const e = env();
   const svc = await jwt({ common_name: 'ABC123.access', type: 'app' });

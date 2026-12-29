@@ -17,6 +17,7 @@
   --line:#232b3b; --axis:#3a4459; --wash:rgba(255,255,255,.05);
   --gelir:#3d85ff; --gider:#f28231;
   --pos:#4cc46a; --neg:#ff7b7b; --focus:#3d85ff;
+  --s-good:#00a888; --s-mid:#338ced; --s-bad:#e76624;
   --font:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
   color-scheme:dark;
 }
@@ -26,6 +27,7 @@
     --line:#e1e5ee; --axis:#c3c9d6; --wash:rgba(11,14,20,.05);
     --gelir:#0054fe; --gider:#d9661a;
     --pos:#0a7a2a; --neg:#b3261e; --focus:#0054fe;
+    --s-good:#00b894; --s-mid:#257de0; --s-bad:#f47230;
     color-scheme:light;
   }
 }
@@ -188,6 +190,28 @@ textarea{resize:vertical;min-height:60px}
 #tip .l{color:var(--ink2)}
 #toast{position:fixed;left:50%;transform:translateX(-50%);bottom:max(20px,env(safe-area-inset-bottom,0px));background:var(--ink);color:var(--page);padding:9px 16px;border-radius:8px;font-weight:500;z-index:70;opacity:0;pointer-events:none;transition:opacity .15s;max-width:calc(100% - 32px);text-align:center}
 #toast.on{opacity:1}
+.be{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:16px;margin-top:24px;align-items:start}
+.be-in,.be-out{display:grid;gap:16px;min-width:0}
+@media (max-width:900px){.be{grid-template-columns:minmax(0,1fr)}}
+.be-box>summary{font-weight:600;font-size:15px;cursor:pointer}
+.be-f{display:grid;gap:12px;margin-top:12px}
+.be-scn td,.be-scn th{padding:3px 3px;border:0;vertical-align:middle;font-size:12px}
+.be-scn td:first-child{color:var(--ink2);width:40%}
+.be-scn input{padding:6px;text-align:right;font-variant-numeric:tabular-nums}
+.be-kh{font-size:14px;font-weight:600}
+.be-p{margin-top:12px;padding-top:10px;border-top:1px solid var(--line)}
+.be-ads{width:100%}
+.be-ads td.num{font-variant-numeric:tabular-nums}
+.be-ads .tot td{font-weight:600;color:var(--ink)}
+.be-notes{margin:10px 0 0;padding-left:18px;display:grid;gap:4px}
+.sw{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+tr.nb td{border-bottom:0;padding-bottom:4px}
+tr.pick td{background:var(--wash)}
+input[aria-invalid="true"]{border-color:var(--neg)}
+.chart .band0{fill:transparent}
+.chart .np{pointer-events:none}
+.chart .halo{paint-order:stroke;stroke:var(--surface);stroke-width:5px;stroke-linejoin:round}
+@media (min-width:901px){.be-in{position:sticky;top:12px;max-height:calc(100vh - 24px);overflow-y:auto;scrollbar-width:thin;scrollbar-color:var(--axis) transparent}}
 .loading{padding:60px 0;color:var(--ink2)}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
@@ -207,6 +231,7 @@ textarea{resize:vertical;min-height:60px}
 <div id="tip" role="tooltip"></div>
 <div id="toast" role="status" aria-live="polite"></div>
 
+<script src="breakeven.js"></script>
 <script>
 (function(){
 'use strict';
@@ -240,7 +265,7 @@ const DEFAULT_CATS=[
   ['c-maas','Maaş ve SGK','expense',0],['c-freelance','Freelancer ve dış hizmet','expense',20],['c-yazilim','Yazılım ve abonelikler','expense',20],['c-pazarlama','Pazarlama ve reklam','expense',20],['c-ofis','Ofis ve kira','expense',20],['c-ekipman','Ekipman','expense',20],['c-muhasebe','Muhasebe ve hukuk','expense',20],['c-vergi','Vergi ve harçlar','expense',0],['c-banka','Banka ve komisyon','expense',0],['c-seyahat','Seyahat ve etkinlik','expense',10],['c-gider-diger','Diğer gider','expense',20]
 ];
 const VAT_OPTS=[0,1,10,20];
-const TABS=[['ozet','Özet'],['islemler','İşlemler'],['ortaklar','Ortaklar'],['kdv','KDV'],['ayarlar','Ayarlar']];
+const TABS=[['ozet','Özet'],['islemler','İşlemler'],['ortaklar','Ortaklar'],['kdv','KDV'],['basabas','Başabaş'],['ayarlar','Ayarlar']];
 const RANGES=[['3m','3 ay'],['6m','6 ay'],['12m','12 ay'],['ytd','Bu yıl'],['all','Tümü']];
 const COLLECTIONS=['transactions','accounts','categories','rates','settings'];
 
@@ -248,7 +273,7 @@ const COLLECTIONS=['transactions','accounts','categories','rates','settings'];
 const S={tab:'ozet',range:'6m',ccy:'TRY',basis:'buy',
   tx:[],accounts:[],cats:[],ratesDocs:[],rates:[],settings:{},settingsV:null,catMap:new Map(),acctMap:new Map(),
   ready:false,demo:false,dbState:'init',canWrite:true,canAdmin:false,uid:null,meName:'',
-  f:{q:'',type:'',cat:'',acct:'',status:'',month:''},txLimit:100,catView:'expense',tbl:{flow:false,bal:false},m:null};
+  f:{q:'',type:'',cat:'',acct:'',status:'',month:''},txLimit:100,catView:'expense',tbl:{flow:false,bal:false,be:false},m:null};
 let chartW=0;
 
 const PK='deltax-finance:prefs';
@@ -291,7 +316,7 @@ let lastSync=0;
 async function reloadAll(silent){
   if(S.demo)return;
   try{
-    const rs=await Promise.all(COLLECTIONS.map(c=>api.list(c)));
+    const rs=(await Promise.all([Promise.all(COLLECTIONS.map(c=>api.list(c))),loadScen()]))[0];
     COLLECTIONS.forEach((c,i)=>applyDocs(c,rs[i].docs));
     S.dbState='ok';lastSync=Date.now();
   }catch(e){
@@ -717,6 +742,7 @@ function drawBal(host,Bs){
   host.innerHTML=s+'</svg>';
 }
 function drawCharts(){
+  if(S.tab==='basabas'){const c=$('#c-be');if(c&&S.be.m)drawBe(c);return}
   if(S.tab!=='ozet'||!S.m||!S.tx.length)return;
   const a=$('#c-flow');if(a)drawFlow(a,S.m.F);
   const b=$('#c-bal');if(b)drawBal(b,S.m.Bs);
@@ -734,6 +760,7 @@ function showTip(html,x,y){
 const hideTip=()=>tip.classList.remove('on');
 const trow=(color,val,label)=>'<div class="r"><span class="k" style="background:'+color+'"></span><b>'+esc(val)+'</b><span class="l">'+esc(label)+'</span></div>';
 function tipFor(el){
+  if(el.closest('#c-be'))return beTip(+el.getAttribute('data-i'));
   if(!S.m)return '';
   const host=el.closest('#c-flow,#c-bal,#c-cat');if(!host)return '';
   const i=+el.getAttribute('data-i');
@@ -742,13 +769,13 @@ function tipFor(el){
   const r=S.m.cat[i];return r?'<div class="t">'+esc(r.name)+'</div>'+trow(S.catView==='income'?'var(--gelir)':'var(--gider)',money(r.v,S.ccy,0),'%'+Math.round(r.pct*100)+' pay'):'';
 }
 document.addEventListener('pointermove',e=>{
-  const el=e.target.closest&&e.target.closest('#c-flow [data-i],#c-bal [data-i],#c-cat [data-i]');
+  const el=e.target.closest&&e.target.closest('#c-flow [data-i],#c-bal [data-i],#c-cat [data-i],#c-be [data-i]');
   if(!el){hideTip();return}
   const h=tipFor(el);if(h)showTip(h,e.clientX,e.clientY);else hideTip();
 });
 document.addEventListener('pointerleave',hideTip);
 document.addEventListener('focusin',e=>{
-  const el=e.target.closest&&e.target.closest('#c-flow [data-i],#c-bal [data-i],#c-cat [data-i]');
+  const el=e.target.closest&&e.target.closest('#c-flow [data-i],#c-bal [data-i],#c-cat [data-i],#c-be [data-i]');
   if(!el){hideTip();return}
   const r=el.getBoundingClientRect(),h=tipFor(el);if(h)showTip(h,r.left+r.width/2,r.top+Math.min(r.height,40)/2);
 });
@@ -767,7 +794,7 @@ function render(){
   const sel=fid&&f.selectionStart!=null?[f.selectionStart,f.selectionEnd]:null;
   renderWho();
   if(!S.ready){app.innerHTML='<div class="loading">Veriler yükleniyor…</div>';return}
-  const fn={ozet:vOzet,islemler:vTx,ortaklar:vOrtaklar,kdv:vKdv,ayarlar:vSet}[S.tab]||vOzet;
+  const fn={ozet:vOzet,islemler:vTx,ortaklar:vOrtaklar,kdv:vKdv,basabas:vBe,ayarlar:vSet}[S.tab]||vOzet;
   app.innerHTML=fn();
   chartW=app.clientWidth;
   drawCharts();
@@ -1042,6 +1069,317 @@ function exportCsv(){
   toast('CSV indiriliyor');
 }
 
+/* ---------- başabaş (hesap: breakeven.js) ---------- */
+const BE=window.Breakeven;
+const BE_NAME={good:'İyi',mid:'Orta',bad:'Kötü'},BE_PER={w:'1. hafta',m:'1. ay',y:'1. yıl'};
+const BE_PRICES=[6.99,8.99,9.99,11.99,14.99];
+/* [anahtar, etiket, tür]: amt = büyük tutar (nokta binlik ayraç), dec = ondalık olabilir */
+const BE_F={
+  sales:[['price','Fiyat ($)','dec'],['discount','Ortalama indirim (%)','dec'],['otherLoss','Bölge fiyatı, satış vergisi, iade kaybı (%)','dec']],
+  wl:[['organic','Organik wishlist (çıkış günü)','amt'],['budget','Reklam bütçesi ($)','amt']],
+  cost:[['monthly','Aylık gider (₺)','amt'],['extra','Eklenecek başlangıç masrafı (₺)','amt'],['launch','Çıkış tarihi','date'],['otherIncome','Başka gelir (₺)','amt'],['fx','Kur (1 $ kaç ₺)','dec']],
+  ref:[['refMktPct','Reklam desteği oranı (%)','dec'],['refComPct','Steam komisyonu desteği oranı (%)','dec'],['delay','Paranın gelmesi (ay)','dec'],['slide','Liranın aylık değer kaybı (%)','dec']],
+  scn:[['w','1. hafta satış (%)','dec'],['m','1. ay satış (%)','dec'],['y','1. yıl satış (%)','dec'],['cpw','Wishlist başına maliyet ($)','dec'],['p','Reklam wishlistinin 1. yıl satışı (%)','dec']],
+  tax:[['steamCut','Steam payı (%)','dec'],['usShare','ABD satış payı (%)','dec'],['usTax','ABD stopajı (%)','dec'],['exempt','Teknokent istisnası (%)','dec'],['corpTax','Kurumlar vergisi (%)','dec'],['dividend','Temettü vergisi (%)','dec']]
+};
+const BE_KIND={};Object.keys(BE_F).forEach(g=>BE_F[g].forEach(f=>{if(g==='scn')BE.SCN.forEach(s=>BE_KIND[s+'.'+f[0]]=f[2]);else BE_KIND[f[0]]=f[2]}));
+const BE_FLAGS=['refMkt','refCom'];
+const BEK='deltax-finance:basabas';
+S.be={raw:{},flags:{},ref:true,open:null,scen:[],srv:null,cur:null,curV:null,base:'',m:null,booted:false};
+
+const beFmt=(v,kind)=>v==null?'':kind==='amt'?NF0.format(v):String(v).replace('.',',');
+function beNum(s,kind){
+  s=String(s==null?'':s).replace(/[\s₺$%]/g,'');if(!s)return NaN;
+  if(kind==='amt'&&/^\d{1,3}([.,]\d{3})+$/.test(s))return +s.replace(/[.,]/g,'');
+  return /^-?[\d.,]+$/.test(s)?num(s):NaN;
+}
+/* kutulardaki metinden kaydedilecek değerler; boş ya da bozuk kutu null olur (varsayılan ya da canlı değer kullanılır) */
+function beV(){
+  const v={};
+  Object.keys(BE_KIND).forEach(k=>{
+    const kind=BE_KIND[k],raw=S.be.raw[k];let x;
+    if(kind==='date')x=/^\d{4}-\d{2}-\d{2}$/.test(raw||'')?raw:null;
+    else{x=beNum(raw,kind);if(!isFinite(x))x=null}
+    const p=k.split('.');if(p[1]){v[p[0]]=v[p[0]]||{};v[p[0]][p[1]]=x}else v[k]=x;
+  });
+  BE_FLAGS.forEach(k=>v[k]=S.be.flags[k]);
+  return v;
+}
+function beFill(v){
+  v=v||{};const D=BE.DEFAULTS;
+  Object.keys(BE_KIND).forEach(k=>{
+    const p=k.split('.'),o=p[1]?(v[p[0]]||{}):v,d=p[1]?D[p[0]]:D,n=p[1]||p[0];
+    S.be.raw[k]=beFmt(o[n]!=null?o[n]:d[n],BE_KIND[k]);
+  });
+  BE_FLAGS.forEach(k=>S.be.flags[k]=typeof v[k]==='boolean'?v[k]:D[k]);
+}
+beFill(null);S.be.base=JSON.stringify(beV());
+const beDirty=()=>JSON.stringify(beV())!==S.be.base;
+function beLoad(s){
+  beFill(s?s.v:null);S.be.cur=s?s.id:null;S.be.curV=s?s._v:null;S.be.base=JSON.stringify(beV());beDraft();
+}
+function beDraft(){
+  if(S.demo)return;
+  const b=S.be;try{localStorage.setItem(BEK,JSON.stringify({raw:b.raw,flags:b.flags,ref:b.ref,cur:b.cur,curV:b.curV,base:b.base}))}catch(e){}
+}
+function beReadDraft(){
+  try{
+    const d=JSON.parse(localStorage.getItem(BEK)||'null');if(!d||!d.raw)return false;
+    Object.keys(BE_KIND).forEach(k=>{if(typeof d.raw[k]==='string')S.be.raw[k]=d.raw[k]});
+    BE_FLAGS.forEach(k=>{if(d.flags&&typeof d.flags[k]==='boolean')S.be.flags[k]=d.flags[k]});
+    S.be.ref=d.ref!==false;S.be.cur=d.cur||null;S.be.curV=d.curV||null;S.be.base=d.base||'';
+    return true;
+  }catch(e){return false}
+}
+/* Ortak senaryolar. Hiç reddetmez: Worker'da scenarios koleksiyonu yoksa sayfanın geri kalanı çalışmaya devam eder. */
+async function loadScen(){
+  if(S.demo)return;
+  try{
+    const r=await api.list('scenarios');
+    S.be.scen=r.docs.map(d=>({id:d.id,_v:d.version,name:String(d.data.name||'Adsız'),v:d.data.v||{},by:d.data.by||''})).sort((a,b)=>a.name.localeCompare(b.name,'tr'));
+    S.be.srv=true;
+  }catch(e){if(e.code==='notfound'){S.be.srv=false;S.be.scen=[]}else return}
+  if(!S.be.booted){S.be.booted=true;beReadDraft();if(!S.be.cur&&!beDirty()&&S.be.scen.length){beLoad(S.be.scen[0]);return}}
+  if(!S.be.cur||!S.be.srv)return;
+  const s=S.be.scen.find(x=>x.id===S.be.cur);
+  if(!s){S.be.cur=null;S.be.curV=null}
+  else if(s._v!==S.be.curV&&!beDirty())beLoad(s);
+}
+const beCanSave=()=>canWriteNow()&&S.be.srv===true;
+const beDoc=name=>({name:name,v:beV(),by:S.meName,at:new Date().toISOString()});
+async function beSave(){
+  if(!beCanSave())return;
+  const s=S.be.scen.find(x=>x.id===S.be.cur);if(!s){beSaveAs();return}
+  const v=JSON.stringify(beV());
+  try{
+    const r=await api.set('scenarios',s.id,beDoc(s.name),S.be.curV);
+    S.be.curV=r.version;S.be.base=v;await loadScen();beDraft();render();toast('Senaryo kaydedildi');
+  }catch(e){
+    toast(errMsg(e));
+    if(e.code==='conflict'||e.code==='notfound'){await loadScen();const n=S.be.scen.find(x=>x.id===s.id);S.be.curV=n?n._v:null;beDraft();render()}
+  }
+}
+function beSaveAs(){
+  if(!beCanSave())return;
+  openModal('<h2>Senaryoyu kaydet</h2><p class="note">Bu sayfaya girebilen herkes görür ve değiştirebilir.</p><form id="bf" novalidate><div class="field" style="margin-top:12px"><label for="b-name">Ad</label><input id="b-name" maxlength="80"></div><div class="err" id="b-err" role="alert"></div>'
+   +'<div class="mfoot"><button type="button" class="btn" id="b-cancel">Vazgeç</button><button class="btn pri" type="submit">Kaydet</button></div></form>');
+  const g=id=>document.getElementById(id);
+  g('b-cancel').addEventListener('click',closeModal);
+  g('bf').addEventListener('submit',async ev=>{
+    ev.preventDefault();const name=g('b-name').value.trim();if(!name){g('b-err').textContent='Bir ad yaz.';return}
+    const v=JSON.stringify(beV());
+    try{const r=await api.add('scenarios',beDoc(name));S.be.cur=r.id;S.be.curV=r.version;S.be.base=v;await loadScen();beDraft();closeModal();render();toast('Senaryo kaydedildi')}
+    catch(e){g('b-err').textContent=errMsg(e)}
+  });
+}
+function beConfirm(title,text,ok,fn,no){
+  openModal('<h2>'+esc(title)+'</h2><p class="note">'+esc(text)+'</p><div class="mfoot"><button type="button" class="btn" id="b-cancel">Vazgeç</button><button type="button" class="btn danger" id="b-ok">'+esc(ok)+'</button></div>');
+  const g=id=>document.getElementById(id);
+  g('b-cancel').addEventListener('click',()=>{closeModal();if(no)no()});
+  g('b-ok').addEventListener('click',async()=>{closeModal();await fn()});
+}
+function beDelete(){
+  const s=S.be.scen.find(x=>x.id===S.be.cur);if(!s||!beCanSave())return;
+  beConfirm('Senaryoyu sil','"'+s.name+'" herkes için silinir, geri alınamaz. Kutulardaki değerler sende kalır.','Sil',async()=>{
+    try{await api.del('scenarios',s.id);S.be.cur=null;S.be.curV=null;await loadScen();beDraft();render();toast('Senaryo silindi')}catch(e){toast(errMsg(e))}
+  });
+}
+function bePick(id){
+  const go=()=>{beLoad(S.be.scen.find(x=>x.id===id)||null);render()};
+  if(beDirty())beConfirm('Kaydedilmemiş değişiklik var','Başka senaryoya geçersen bu değişiklikler kaybolur.','Yine de geç',go,render);else go();
+}
+
+function beLive(){
+  const cur=mkey(todayStr()),ms=[addM(cur,-3),addM(cur,-2),addM(cur,-1)];let spent=0,last=0,pocket=0;
+  for(const t of S.tx){
+    if(t.status!=='done'||t.type!=='expense')continue;
+    spent+=t.aTRY;if(ms.includes(mkey(t.cd)))last+=t.aTRY;
+    const a=S.acctMap.get(t.accountId);if(a&&a.partner)pocket+=t.aTRY;
+  }
+  const r=rateAt(todayStr());
+  return {spent:spent,monthly:last/3,pocket:pocket,fx:r?r.v:0,fxDate:r?r.date:'',today:todayStr()};
+}
+function beCalc(){const live=beLive();S.be.m={live:live,i:BE.resolve(beV(),live)};return S.be.m}
+/* v her zaman ₺; ekranda seçili para birimi */
+const beM=v=>{const i=S.be.m.i;return !isFinite(v)?'—':S.ccy==='USD'?(i.fx?money(v/i.fx,'USD',0):'—'):money(v,'TRY',0)};
+const beS=v=>{const i=S.be.m.i,x=S.ccy==='USD'?(i.fx?v/i.fx:0):v;return '<span class="'+(Math.round(x)>0?'up':Math.round(x)<0?'down':'')+'">'+(signed(x,S.ccy,0)||money(0,S.ccy,0))+'</span>'};
+const beN=x=>isFinite(x)?NF0.format(Math.ceil(x-1e-9)||0):'—';
+const beD=x=>isFinite(x)?'$'+NF2.format(x):'—';
+const beDot=s=>'<i class="sw" style="background:var(--s-'+s+')"></i>'+BE_NAME[s];
+function beTable(cap,head,rows,left){
+  const al=i=>i>(left||0)?'num':'';
+  return '<div class="tbl-wrap"><table><caption>'+esc(cap)+'</caption><thead><tr>'+head.map((h,i)=>'<th class="'+al(i)+'">'+esc(h)+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr'+(r.cls?' class="'+r.cls+'"':'')+'>'+r.c.map((c,i)=>'<td class="'+al(i)+'">'+c+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>';
+}
+
+function beHero(){
+  const i=S.be.m.i,w=S.be.ref,n=BE.breakEven(i,w),o=BE.breakEven(i,!w),f=BE.fixedCosts(i),c=BE.perCopy(i),rm=w?BE.mktRefund(i,i.budget):0;
+  const row=(l,v,s)=>'<div class="acct"><div>'+l+(s?' <small>'+s+'</small>':'')+'</div><div class="v">'+v+'</div></div>';
+  const sub=!i.fx?'Kur yok. Masraf kutusundan kuru yaz.':!isFinite(n)?'Bu fiyatla kasaya para kalmıyor.':(w?'Destek olmadan ':'Destekle ')+beN(o)+' kopya. Bir kopyadan kasaya '+beD(c.cash)+' kalıyor'+(w&&c.refund?', '+beD(c.refund)+' da destek olarak geliyor':'')+'.';
+  return '<section class="hero"><div><div class="eyebrow">Başabaş noktası · '+(w?'devlet desteğiyle':'desteksiz')+'</div><div class="hero-val">'+beN(n)+' kopya</div><p class="hero-sub">'+esc(sub)+'</p></div><div>'
+   +row('Şimdiye kadar harcanan',beM(f.spent),'sayfadan')
+   +(f.extra?row('Eklenen masraf',beM(f.extra)):'')
+   +row('Çıkışa kadar gider',beM(f.run),i.months+' ay × '+beM(i.monthly))
+   +(i.budget?row('Reklam bütçesi',beM(i.budget*i.fx)):'')
+   +(rm?row('Reklam desteği','−'+beM(rm),'bugünkü değeri'):'')
+   +(i.otherIncome?row('Başka gelir','−'+beM(i.otherIncome)):'')
+   +row('<b>Oyunun çıkarması gereken</b>',beM(Math.max(0,f.total+i.budget*i.fx-rm-i.otherIncome)))+'</div></section>';
+}
+function beKpis(){
+  const i=S.be.m.i,w=S.be.ref,after=i.monthly*12;
+  // Destek 1. hafta ve 1. ayda henüz gelmemiştir: o dönemlerin eksiği desteksiz başabaşa göre sayılır.
+  const per=(s,p)=>{
+    const o=BE.outcome(i,s,p,w),d=BE.breakEven(i,w&&p==='y')-o.copies;
+    return '<div class="be-p"><div class="l">'+BE_PER[p]+' sonu</div><div class="v">'+beS(o.net)+'</div><div class="s">'+NF0.format(o.copies)+' kopya. '+(o.net>0?'Ortaklara toplam '+beM(o.pocket):isFinite(d)&&d>0?beN(d)+' kopya eksik':'')+'</div></div>';
+  };
+  return '<section class="kpis">'+BE.SCN.map(s=>{
+    const p=BE.paidWishlists(i,s,i.budget);
+    return '<div class="kpi"><div class="be-kh">'+beDot(s)+' senaryo</div><div class="s">'+NF0.format(i.organic+p)+' wishlist'+(p?' ('+NF0.format(p)+' reklamdan)':'')+'</div>'+BE.PERIODS.map(k=>per(s,k)).join('')+'</div>';
+  }).join('')+'<div class="kpi"><div class="l">Çıkıştan sonraki 1 yılın gideri</div><div class="v">'+beM(after)+'</div><div class="s">Başabaşa dahil değil. Onu da çıkarmak için toplam '+beN(BE.breakEven(i,w,after))+' kopya</div></div></section>'
+   +'<p class="note">Büyük rakam, o tarihe kadar şirkette kalan para (vergiden sonra).'+(w?' Devlet desteği yalnızca 1. yıla dahil; 1. hafta ve 1. ayda henüz gelmemiş sayılır.':'')+'</p>';
+}
+function beOut(){
+  const m=S.be.m,i=m.i,w=S.be.ref,yn=w?'destekli':'desteksiz',N=BE.SCN;
+  const tick=S.tbl.be;
+  let h='<div class="card"><div class="card-h"><div><h2>Kaç wishlist lazım?</h2><p class="sub">1. yıl sonundaki kâr ya da zarar, '+yn+'. Noktalar başabaş.</p></div><button class="link" data-act="tbl" data-v="be">'+(tick?'Grafiği göster':'Tablo olarak göster')+'</button></div>'
+   +(tick?beCurveTable():'<div class="legend">'+N.map(s=>'<span><i class="ln" style="background:var(--s-'+s+')"></i>'+BE_NAME[s]+'</span>').join('')+'</div><div class="chart" id="c-be"></div>')+'</div>';
+  h+='<div class="card"><div class="card-h"><div><h2>Zarar etmemek için ne lazım?</h2><p class="sub">Çıkıştan 1 yıl sonra en az sıfırda olmak için. Devlet desteği '+(w?'dahil':'hariç')+'.</p></div></div>'
+   +beTable('Çıkış gününe kadar',['Senaryo','En az organik wishlist','Tahmininde eksik','Ya da toplam reklam','Wishlist başına en fazla'],N.map(s=>{
+     const need=BE.wishlistsNeeded(i,s,'y',w),a=BE.adsToClose(i,s,w);
+     return {c:[beDot(s),beN(need),need>i.organic?beN(need-i.organic):'Yok',a.state==='ok'?'Gerekmez':a.state==='never'?'Reklam kendini çıkarmaz':a.state==='cap'?'Destek tavanı yetmez':money(a.usd,'USD',0)+'<div class="sub-t">'+NF0.format(BE.paidWishlists(i,s,a.usd))+' wishlist</div>',beD(BE.maxCpw(i,s,w))]};
+   }))+'<p class="note" style="margin-top:8px">Organik sütunu, yazdığın reklam bütçesi aynı kalırsa; reklam sütunu, organik tahminin aynı kalırsa geçerli. Son sütun: bir wishlist bundan pahalıysa reklam zarar yazar.</p></div>';
+  const b=i.budget||1000,j=Object.assign({},i,{budget:b});
+  h+='<div class="card"><div class="card-h"><div><h2>'+money(b,'USD',0)+' reklam ne getirir?</h2><p class="sub">'+(i.budget?'Yazdığın bütçenin':'Bütçe 0, örnek bir tutarın')+' 1. yıldaki tek başına kazancı, vergiden önce</p></div></div>'
+   +beTable('Reklam parası çıktıktan sonra kalan',['Senaryo','Alınan wishlist','Ek kopya','Desteksiz','Destekli'],N.map(s=>({c:[beDot(s),NF0.format(BE.paidWishlists(j,s,b)),NF0.format(BE.paidWishlists(j,s,b)*BE.paidRate(j,s,'y')),beS(BE.adGain(j,s,false)),beS(BE.adGain(j,s,true))]})))+'</div>';
+  const rows=[];
+  N.forEach(s=>BE.PERIODS.forEach((p,k)=>{
+    const a=BE.outcome(i,s,p,false),c=BE.outcome(i,s,p,true),v=w?c:a;
+    rows.push({cls:k<2?'nb':'',c:[k?'':beDot(s),BE_PER[p],NF0.format(a.copies),beN(BE.wishlistsNeeded(i,s,p,w)),beS(a.net),beS(c.net),v.pocket?beM(v.pocket):'—']});
+  }));
+  h+='<div class="card"><div class="card-h"><div><h2>Hafta, ay, yıl</h2><p class="sub">Dönem sonuna kadar toplam satış ve şirkette kalan, vergiden sonra</p></div></div>'
+   +beTable('Destek 1. yıl satırında sayılır; 1. hafta ve 1. ayda para henüz gelmemiştir',['Senaryo','Dönem','Kopya','Başabaş wishlist','Net, desteksiz','Net, destekli','Ortaklara toplam ('+yn+')'],rows,1)+'</div>';
+  const prices=Array.from(new Set(BE_PRICES.concat([i.price]))).filter(x=>x>0).sort((a,c)=>a-c);
+  h+='<div class="card"><div class="card-h"><div><h2>Fiyat karşılaştırması</h2><p class="sub">Satış oranları her fiyatta aynı varsayılır; gerçekte pahalı oyun daha az satar.</p></div></div>'
+   +beTable('Net sütunu Orta senaryo, 1. yıl, '+yn,['Fiyat','Kasaya kalan','Başabaş, desteksiz','Başabaş, destekli','Orta senaryo net'],prices.map(p=>{const r=BE.atPrice(i,p);return {cls:p===i.price?'pick':'',c:[beD(p)+(p===i.price?' <span class="pill">seçili</span>':''),beD(r.cash),beN(r.no),beN(r.yes),beS(w?r.netYes:r.netNo)]}}))+'</div>';
+  const c=BE.perCopy(i);
+  h+='<div class="card"><div class="card-h"><div><h2>Bir kopyanın yolu</h2></div></div>'
+   +'<p class="note">'+beD(i.price)+' etiket → indirim ve kayıplardan sonra '+beD(c.gross)+' → Steam payı '+beD(c.steam)+' → ABD stopajı '+beD(c.us)+' → kasaya <b>'+beD(c.cash)+'</b>'+(c.refund?' + destek '+beD(c.refund):'')+'.</p>'
+   +'<ul class="note be-notes">'
+   +'<li>Her şey bugünün parasıyla. Gider lirada kur kadar artar varsayılır; yalnızca destek parası beklerken erir.</li>'
+   +'<li>Reklam şirketin kendi kartından ya da hesabından ödenmeli. Ortağın ya da çalışanın kartından ödenen destek almaz.'+(m.live.pocket>0?' Şimdiye kadarki giderin '+beM(m.live.pocket)+' kadarı ortakların cebinden çıktı.':'')+'</li>'
+   +'<li>Destek başvurusu ödeme belgesinden sonra 6 ay içinde yapılmalı. Yalnızca Türkiye’ye dönük tanıtım destek dışı.</li>'
+   +'<li>Reklam desteği, kampanyadaki ülkelerin hepsi Bakanlığın hedef listesindeyse %70 olur; Steam komisyonunda hep %50.</li>'
+   +'<li>Satış oranları ve wishlist maliyetleri dış kaynak ortalaması ya da tahmin. Vergi kısmını mali müşavir doğrulamalı.</li></ul></div>';
+  return h;
+}
+function beCurve(){
+  const i=S.be.m.i,w=S.be.ref,need=BE.SCN.map(s=>BE.wishlistsNeeded(i,s,'y',w)).filter(isFinite).sort((a,b)=>a-b);
+  const top=need.length?Math.min(need[need.length-1],need[Math.floor(need.length/2)]*2.5)*1.12:0;
+  const T=niceTicks(0,Math.max(100,i.organic*1.2,top),5),f=S.ccy==='USD'?(i.fx?1/i.fx:0):1;
+  return {T:T,at:(s,x)=>BE.outcome(i,s,'y',w,{organic:x}).net*f};
+}
+function beCurveTable(){
+  const c=beCurve();
+  return beTable('1. yıl sonu net ('+S.ccy+')',['Organik wishlist'].concat(BE.SCN.map(s=>BE_NAME[s])),c.T.ticks.map(x=>({c:[NF0.format(x)].concat(BE.SCN.map(s=>signed(c.at(s,x),S.ccy,0)||money(0,S.ccy,0)))})));
+}
+function drawBe(host){
+  const i=S.be.m.i,w=S.be.ref,C=beCurve(),N=40,X=C.T.hi;
+  const W=Math.max(260,host.clientWidth||600),H=W<520?270:330,m={l:50,r:42,t:22,b:44},iw=W-m.l-m.r,ih=H-m.t-m.b;
+  const xs=[];for(let j=0;j<=N;j++)xs.push(X*j/N);
+  const L=BE.SCN.map(s=>({s:s,y:xs.map(x=>C.at(s,x)),need:BE.wishlistsNeeded(i,s,'y',w)}));
+  const all=[0];L.forEach(l=>all.push(l.y[0],l.y[N]));
+  const T=niceTicks(Math.min.apply(null,all),Math.max.apply(null,all),5);
+  const px=x=>m.l+x/X*iw,py=v=>m.t+ih-(v-T.lo)/(T.hi-T.lo)*ih;
+  let s='<svg viewBox="0 0 '+W+' '+H+'" width="'+W+'" height="'+H+'" role="img" aria-label="Organik wishlist sayısına göre 1. yıl sonu kâr ya da zarar, üç senaryo">';
+  T.ticks.forEach(t=>{const y=py(t);s+='<line class="'+(t===0?'ax':'gr')+'" x1="'+m.l+'" x2="'+(W-m.r)+'" y1="'+y+'" y2="'+y+'"/><text x="'+(m.l-8)+'" y="'+(y+4)+'" text-anchor="end">'+compact(t)+'</text>'});
+  const every=C.T.ticks.length*46>iw?2:1;
+  C.T.ticks.forEach((t,k)=>{if(k%every===0)s+='<text x="'+px(t)+'" y="'+(H-m.b+16)+'" text-anchor="middle">'+NF0.format(t)+'</text>'});
+  s+='<text x="'+(m.l+iw/2)+'" y="'+(H-6)+'" text-anchor="middle">Çıkış günündeki organik wishlist</text>';
+  if(i.organic<=X){const x=px(i.organic),right=x>m.l+iw*.6;s+='<line x1="'+x+'" x2="'+x+'" y1="'+(m.t-4)+'" y2="'+(m.t+ih)+'" stroke="var(--ink2)" stroke-width="1" stroke-dasharray="3 3"/><text x="'+(x+(right?-5:5))+'" y="'+(m.t-8)+'" text-anchor="'+(right?'end':'start')+'">Tahminin: '+NF0.format(i.organic)+'</text>'}
+  for(let j=0;j<=N;j++){const bw=iw/N,x=px(xs[j]);s+='<g class="g" data-i="'+j+'"><rect class="band0" x="'+(x-bw/2)+'" y="'+m.t+'" width="'+bw+'" height="'+ih+'"/><line class="xh" x1="'+x+'" x2="'+x+'" y1="'+m.t+'" y2="'+(m.t+ih)+'"/></g>'}
+  L.forEach(l=>{s+='<path class="np" d="M'+l.y.map((v,j)=>px(xs[j]).toFixed(1)+','+py(v).toFixed(1)).join('L')+'" fill="none" stroke="var(--s-'+l.s+')" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>'});
+  const ends=L.map(l=>({s:l.s,y:py(l.y[N])})).sort((a,b)=>a.y-b.y);
+  for(let k=1;k<ends.length;k++)ends[k].y=Math.max(ends[k].y,ends[k-1].y+14);
+  ends.forEach(e=>{s+='<text class="endlbl np" x="'+(W-m.r+6)+'" y="'+(e.y+4)+'">'+BE_NAME[e.s]+'</text>'});
+  let prev=-99;
+  L.filter(l=>l.need>0&&l.need<=X).sort((a,b)=>a.need-b.need).forEach(l=>{
+    const x=px(l.need),y=py(0),below=x-prev<46;
+    s+='<circle class="np" cx="'+x+'" cy="'+y+'" r="4.5" fill="var(--s-'+l.s+')" stroke="var(--surface)" stroke-width="2"/><text class="endlbl np halo" x="'+(below?x+4:x-6)+'" y="'+(below?y+18:y-9)+'" text-anchor="'+(below?'start':'end')+'">'+beN(l.need)+'</text>';
+    prev=below?-99:x;
+  });
+  S.be.pts={xs:xs,L:L};
+  host.innerHTML=s+'</svg>';
+}
+function beTip(j){
+  const p=S.be.pts;if(!p||p.xs[j]==null)return '';
+  return '<div class="t">'+NF0.format(p.xs[j])+' organik wishlist</div>'+p.L.map(l=>trow('var(--s-'+l.s+')',signed(l.y[j],S.ccy,0)||money(0,S.ccy,0),BE_NAME[l.s])).join('');
+}
+
+function beHints(){
+  const m=S.be.m,i=m.i,l=m.live,c=addM(mkey(l.today),1),e=mkey(i.launch);
+  const ads={ads:i.budget>0?'Bütçe ÷ wishlist başına maliyet':'Bütçe yazınca gelen wishlist burada görünür'};
+  BE.SCN.forEach(s=>{const p=BE.paidWishlists(i,s,i.budget);ads['pw-'+s]=p?'+'+NF0.format(p):'0';ads['tw-'+s]=NF0.format(i.organic+p)});
+  return {...ads,
+    price:'',discount:'Tüm satışların ortalaması',otherLoss:'Tahmin',organic:'Reklamla gelenler hariç',budget:'0 yazarsan reklam yok',
+    monthly:(S.be.raw.monthly.trim()?'Boş bırakırsan':'Şu an')+' son 3 ayın ortalaması: '+money(l.monthly,'TRY',0),
+    extra:'Sayfadaki '+money(l.spent,'TRY',0)+' zaten dahil',
+    launch:i.months?i.months+' aylık gider: '+mfull(c)+(e>c?' – '+mfull(e):''):'Çıkış ayı geldi, ek gider yok',
+    otherIncome:'Ör. diğer oyunlardan, çıkışa kadar',
+    fx:l.fx?(S.be.raw.fx.trim()?'Boş bırakırsan':'Şu an')+' sayfadaki son kur: '+NF2.format(l.fx)+' ('+dfmt(l.fxDate)+')':'Sayfada kur yok, elle yaz',
+    refMktPct:'Tavan yılda ₺15 Mn',refComPct:'Tavan yılda ₺4 Mn',delay:'Ödemeden sonra geçen süre, tahmin',
+    slide:'Yılda %'+trim1((Math.pow(1+i.slide/100,12)-1)*100)+'. ₺100 destek geldiğinde bugünün ₺'+trim1(100*BE.erosion(i))+' değerinde'
+  };
+}
+function beField(f,H){
+  const k=f[0],kind=f[2],v=S.be.raw[k]||'',h=H[k];
+  const live=k==='monthly'?beFmt(Math.round(S.be.m.live.monthly),'amt'):k==='fx'?beFmt(r2(S.be.m.live.fx),'dec'):beFmt(BE.DEFAULTS[k],kind);
+  return '<div class="field"><label for="be-'+k+'">'+esc(f[1])+'</label><input id="be-'+k+'" data-be="'+k+'" '+(kind==='date'?'type="date"':'inputmode="decimal" autocomplete="off" placeholder="'+esc(live)+'"')+' value="'+esc(v)+'">'+(h!=null?'<small id="be-h-'+k+'">'+esc(h)+'</small>':'')+'</div>';
+}
+/* bütçenin yanında: wishlist başına maliyet kutuları, altında reklamın getirdiği ve toplam wishlist */
+const beScnIn=(s,f)=>{const k=s+'.'+f[0];return '<input id="be-'+s+'-'+f[0]+'" data-be="'+k+'" inputmode="decimal" autocomplete="off" aria-label="'+esc(BE_NAME[s]+', '+f[1])+'" placeholder="'+esc(beFmt(BE.DEFAULTS[s][f[0]],'dec'))+'" value="'+esc(S.be.raw[k]||'')+'">'};
+const beScnHead=()=>'<thead><tr><th></th>'+BE.SCN.map(s=>'<th class="num">'+BE_NAME[s]+'</th>').join('')+'</tr></thead>';
+function beAds(H){
+  const inp=k=>{const f=BE_F.scn.find(x=>x[0]===k);return '<tr><td>'+esc(f[1])+'</td>'+BE.SCN.map(s=>'<td>'+beScnIn(s,f)+'</td>').join('')+'</tr>'},out=(k,t,c)=>'<tr'+(c?' class="'+c+'"':'')+'><td>'+t+'</td>'+BE.SCN.map(s=>'<td class="num" id="be-h-'+k+'-'+s+'">'+esc(H[k+'-'+s])+'</td>').join('')+'</tr>';
+  return '<table class="be-scn be-ads">'+beScnHead()+'<tbody>'+inp('cpw')+inp('p')+out('pw','Reklamdan gelen wishlist')+out('tw','Toplam wishlist','tot')+'</tbody></table><small class="note" id="be-h-ads">'+esc(H.ads)+'</small>';
+}
+function beInputs(){
+  const H=beHints(),o=S.be.open||(S.be.open=innerWidth>900?{sales:1,wl:1,cost:1}:{});
+  const box=(k,t,body)=>'<details class="card be-box" data-box="'+k+'"'+(o[k]?' open':'')+'><summary>'+t+'</summary><div class="be-f">'+body+'</div></details>';
+  const fs=g=>BE_F[g].map(f=>beField(f,H)).join('');
+  const chk=(k,t)=>'<div class="field"><label class="chk"><input type="checkbox" id="be-'+k+'" data-be="'+k+'"'+(S.be.flags[k]?' checked':'')+'>'+t+'</label></div>';
+  return box('sales','Satış',fs('sales'))
+   +box('wl','Wishlist ve reklam',fs('wl')+beAds(H))
+   +box('cost','Masraf',fs('cost'))
+   +box('ref','Devlet desteği',chk('refMkt','Reklam desteğini say')+chk('refCom','Steam komisyonu desteğini say')+fs('ref'))
+   +box('scn','Senaryo oranları','<table class="be-scn">'+beScnHead()+'<tbody>'+BE_F.scn.filter(f=>f[0]!=='cpw'&&f[0]!=='p').map(f=>'<tr><td>'+esc(f[1])+'</td>'+BE.SCN.map(s=>'<td>'+beScnIn(s,f)+'</td>').join('')+'</tr>').join('')+'</tbody></table><small class="note">Bunlar organik wishlistin oranları; reklamdan gelenin oranı “Wishlist ve reklam” kutusunda. Oranlar birikimli: 1. yıl, 1. haftayı da içerir.</small>')
+   +box('tax','Kesinti ve vergi',fs('tax'));
+}
+function beBar(){
+  const b=S.be,s=b.scen.find(x=>x.id===b.cur),d=beDirty(),can=beCanSave();
+  const st=S.demo?'Örnek modda kaydedilmez.':b.srv===false?'Ortak kayıt sunucuda henüz açık değil. Değerler yalnızca bu tarayıcıda durur.':s?(d?'Kaydedilmemiş değişiklik var.':'Kayıtlı'+(s.by?', son kaydeden '+s.by:'')+'.'):(d?'Değerler yalnızca bu tarayıcıda. Ortaklar görsün diye kaydet.':'');
+  return '<button class="btn pri" data-act="be-save"'+(can&&(d||!s)?'':' disabled')+'>Kaydet</button>'+(s?'<button class="btn" data-act="be-saveas"'+(can?'':' disabled')+'>Farklı kaydet</button><button class="btn danger" data-act="be-del"'+(can?'':' disabled')+'>Sil</button>':'')+'<span class="note" style="flex:1 1 180px">'+esc(st)+'</span>';
+}
+function vBe(){
+  beCalc();const b=S.be;
+  return banners()+'<div class="filters"><div class="seg" role="group" aria-label="Devlet desteği"><button data-act="be-ref" data-v="1" aria-pressed="'+b.ref+'">Destekli</button><button data-act="be-ref" data-v="0" aria-pressed="'+!b.ref+'">Desteksiz</button></div>'
+   +'<div class="seg" role="group" aria-label="Para birimi"><button data-act="ccy" data-v="TRY" aria-pressed="'+(S.ccy==='TRY')+'">₺ TRY</button><button data-act="ccy" data-v="USD" aria-pressed="'+(S.ccy==='USD')+'">$ USD</button></div></div>'
+   +'<div class="bar" style="align-items:center;margin-bottom:0"><select id="be-sel" aria-label="Senaryo" style="width:auto;flex:0 1 260px"><option value="">Yeni hesap</option>'+b.scen.map(s=>'<option value="'+esc(s.id)+'"'+(s.id===b.cur?' selected':'')+'>'+esc(s.name)+'</option>').join('')+'</select><div id="be-bar" class="rowflex" style="justify-content:flex-start;flex:1 1 300px">'+beBar()+'</div></div>'
+   +'<div id="be-hero">'+beHero()+beKpis()+'</div><div class="be"><div class="be-in">'+beInputs()+'</div><div class="be-out" id="be-out">'+beOut()+'</div></div>';
+}
+/* kutuya yazarken yalnızca sonuçlar yenilenir, kutular yerinde kalır */
+function beRefresh(){
+  beCalc();$('#be-hero').innerHTML=beHero()+beKpis();$('#be-out').innerHTML=beOut();$('#be-bar').innerHTML=beBar();
+  const H=beHints();for(const k in H){const e=document.getElementById('be-h-'+k);if(e)e.textContent=H[k]}
+  drawCharts();beDraft();
+}
+document.addEventListener('input',e=>{
+  const t=e.target,k=t.dataset&&t.dataset.be;if(!k)return;
+  if(t.type==='checkbox')S.be.flags[k]=t.checked;
+  else{S.be.raw[k]=t.value;if(BE_KIND[k]!=='date')t.setAttribute('aria-invalid',String(!!t.value.trim()&&!isFinite(beNum(t.value,BE_KIND[k]))))}
+  beRefresh();
+});
+document.addEventListener('change',e=>{if(e.target.id==='be-sel')bePick(e.target.value)});
+document.addEventListener('toggle',e=>{const k=e.target.dataset&&e.target.dataset.box;if(k&&S.be.open)S.be.open[k]=e.target.open?1:0},true);
+
 /* örnek veri (yalnızca bellekte) */
 function enterDemo(){
   S.demo=true;S.ready=true;
@@ -1104,6 +1442,10 @@ document.addEventListener('click',e=>{
   else if(a==='demo-off')exitDemo();
   else if(a==='reload')location.reload();
   else if(a==='basis')setBasis(v);
+  else if(a==='be-ref'){S.be.ref=v==='1';beDraft();render()}
+  else if(a==='be-save')beSave();
+  else if(a==='be-saveas')beSaveAs();
+  else if(a==='be-del')beDelete();
 });
 document.addEventListener('input',e=>{
   const f=e.target.dataset&&e.target.dataset.f;if(!f)return;

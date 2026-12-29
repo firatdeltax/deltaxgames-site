@@ -78,8 +78,23 @@ içindeki binding, route ve cron değerleri panelde elle tanımlanır.
 - Yönetici (ADMIN_EMAILS) hesap, kategori, kur ve ayarları değiştirir; diğer izinli kişiler işlem girer.
 
 ## Yerelde deneme
-Worker için Node ve `npx wrangler dev` gerekir. Sadece sayfayı denemek için küçük bir sahte API yeterli;
-Claude bu amaçla Python ile bir mock sunucu kullandı. Gerçek doğrulama Cloudflare'da yapılır.
+`int/api/dev/local-server.mjs` statik siteyi ve gerçek Worker kodunu bu bilgisayarda çalıştırır (yalnızca Node 24;
+Cloudflare hesabı, wrangler ya da paket gerekmez). Canlı veriye dokunmaz, yalnızca `127.0.0.1`'i dinler:
+
+`node int/api/dev/local-server.mjs --db <repo dışında bir .sqlite> [--seed <repo dışında bir .json>] [--port 8788] [--admin]`
+
+- `--seed`, Ayarlar → JSON içe aktar ile aynı biçimdedir ve yalnızca boş veritabanına yazılır. Gerçek rakam içeren
+  dosya ve veritabanı repo içinde olamaz; sunucu böyle bir yolu reddeder.
+- Testler: `node --test int/finance_dashboard/test/*.test.mjs int/api/test/*.test.mjs`
+- Access girişi, D1 ve zamanlanmış kur güncellemesi burada taklittir; son doğrulama Cloudflare'da yapılır.
+
+## Başabaş sekmesi
+- Hesap `int/finance_dashboard/breakeven.js` içindedir (saf işlevler, testi `test/breakeven.test.mjs`); arayüz `index.html`'dedir.
+- Harcanan para, son 3 ayın ortalaması ve kur sayfadaki kayıtlardan canlı okunur. Diğer değerler kutulardan gelir;
+  koddaki başlangıç değerleri geneldir, gerçek planımız yalnızca kayıtlı senaryolarda (D1) durur.
+- Senaryolar `scenarios` koleksiyonundadır; izin listesindeki herkes kaydeder, değiştirir ve siler (`if_version` ile 409).
+- Worker'ın eski sürümü bu koleksiyonu tanımaz: sekme yine çalışır ama değerler yalnızca o tarayıcıda durur.
+  Ortak kayıt için "Worker kodunu güncelleme" adımları bir kez uygulanır. Tablo değişmediği için `schema.sql` tekrar çalıştırılmaz.
 
 ## Üretim planı sayfası (`int/production_plan/`)
 

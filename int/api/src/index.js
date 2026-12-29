@@ -16,7 +16,7 @@
  *   POST   /int/api/_rates/refresh          → TCMB'den bugünkü USD kurunu çeker            (yalnızca yönetici)
  *
  * accounts, categories, rates ve settings koleksiyonlarına yalnızca ADMIN_EMAILS'teki kişiler yazar;
- * transactions'a Access'ten geçen herkes yazar.
+ * transactions'a ve scenarios'a (Başabaş sekmesinin ortak senaryoları) Access'ten geçen herkes yazar.
  *
  * plan koleksiyonu üretim planı sayfasının (int/production_plan) verisidir: tek belge, plan/current.
  * Access'ten geçen herkes okur; yalnızca yönetici ya da gece işinin Access servis anahtarı yazar.
@@ -25,7 +25,7 @@
  * yalnızca GET/PUT /int/api/plan/current yapabilir, başka hiçbir uç noktaya erişemez.
  */
 
-const COLLECTIONS = new Set(['transactions', 'accounts', 'categories', 'rates', 'settings', 'plan']);
+const COLLECTIONS = new Set(['transactions', 'accounts', 'categories', 'rates', 'settings', 'plan', 'scenarios']);
 const ADMIN_ONLY = new Set(['accounts', 'categories', 'rates', 'settings', 'plan']);
 const ID_RE = /^[A-Za-z0-9_\-.~:@+]{1,200}$/;
 const MAX_DOC_BYTES = 256 * 1024;

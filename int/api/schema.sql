@@ -1,6 +1,6 @@
 -- DeltaX Financial Tracker — D1 şeması.
 -- Cloudflare panelinde D1 > deltax-finance > Console'a yapıştırıp çalıştır.
--- Her kayıt bir JSON belgesi; koleksiyonlar: transactions, accounts, categories, rates, settings.
+-- Her kayıt bir JSON belgesi; koleksiyonlar: transactions, accounts, categories, rates, settings, plan, scenarios.
 
 CREATE TABLE IF NOT EXISTS docs (
   collection TEXT    NOT NULL,
