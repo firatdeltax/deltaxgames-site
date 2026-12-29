@@ -92,6 +92,9 @@ Cloudflare hesabı, wrangler ya da paket gerekmez). Canlı veriye dokunmaz, yaln
 - Hesap `int/finance_dashboard/breakeven.js` içindedir (saf işlevler, testi `test/breakeven.test.mjs`); arayüz `index.html`'dedir.
 - Harcanan para, son 3 ayın ortalaması ve kur sayfadaki kayıtlardan canlı okunur. Diğer değerler kutulardan gelir;
   koddaki başlangıç değerleri geneldir, gerçek planımız yalnızca kayıtlı senaryolarda (D1) durur.
+- İyi / Orta / Kötü yalnızca satışı anlatır. Reklamın wishlist maliyeti (Ucuz / Orta / Pahalı) sayfanın üstünden ayrı seçilir;
+  kayıtta hâlâ `good.cpw`, `mid.cpw`, `bad.cpw` alanlarında durur. Seçimin kendisi kaydedilmez, tarayıcıda kalır.
+- `breakeven.js` değişince `index.html`'deki `?v=` sayısını artır; yoksa tarayıcı eski hesabı yeni sayfayla çalıştırabilir.
 - Senaryolar `scenarios` koleksiyonundadır; izin listesindeki herkes kaydeder, değiştirir ve siler (`if_version` ile 409).
 - Worker'ın eski sürümü bu koleksiyonu tanımaz: sekme yine çalışır ama değerler yalnızca o tarayıcıda durur.
   Ortak kayıt için "Worker kodunu güncelleme" adımları bir kez uygulanır. Tablo değişmediği için `schema.sql` tekrar çalıştırılmaz.

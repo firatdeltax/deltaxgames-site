@@ -91,7 +91,7 @@ test('destek tavanları', () => {
 test('tavan dolsa da kendini çıkaran reklam açığı kapatır', () => {
   // İyi: 0,20 × 6,111 / 0,60 = 2,04 $ → desteksiz de kârlı; destek gereken bütçeyi yalnızca düşürebilir.
   for (const extra of [1e6, 1e7, 2e7, 5e7, 2e8]) {
-    const i = mk({ extra, organic: 0, good: { cpw: 0.6 } }), no = B.adsToClose(i, 'good', false), yes = B.adsToClose(i, 'good', true);
+    const i = mk({ extra, organic: 0, ad: 'good', good: { cpw: 0.6 } }), no = B.adsToClose(i, 'good', false), yes = B.adsToClose(i, 'good', true);
     assert.equal(no.state, 'budget');
     assert.equal(yes.state, 'budget');
     assert.ok(yes.usd < no.usd);
@@ -114,4 +114,31 @@ test('fiyat arttıkça başabaş kopya düşer', () => {
   const i = mk(), n = [5, 10, 15].map((p) => B.atPrice(i, p).no);
   assert.ok(n[0] > n[1] && n[1] > n[2]);
   near(B.atPrice(i, 10).no, B.breakEven(i, false));
+});
+
+test('reklam maliyeti satış senaryosundan ayrı seçilir', () => {
+  const o = { budget: 900, good: { cpw: 0.5 }, mid: { cpw: 1 }, bad: { cpw: 3 } };
+  // Seçim yoksa ya da geçersizse Orta maliyet; üç satış senaryosu da aynı wishlist sayısını kullanır.
+  assert.equal(B.paidWishlists(mk(o), 900), 900);
+  assert.equal(B.paidWishlists(mk({ ...o, ad: 'x' }), 900), 900);
+  assert.equal(B.paidWishlists(mk({ ...o, ad: 'good' }), 900), 1800);
+  assert.equal(B.paidWishlists(mk({ ...o, ad: 'bad' }), 900), 300);
+  near(B.copiesAt(mk(o), 'good', 'y', 1000, 900), 1000 * 0.63 + 900 * 0.2);
+  near(B.copiesAt(mk(o), 'bad', 'y', 1000, 900), 1000 * 0.32 + 900 * 0.1);
+});
+
+test('9 sonuçlu tablo: her hücre o maliyet ve o satışla çıkan sonuçtur', () => {
+  const o = { budget: 900, good: { cpw: 0.5 }, mid: { cpw: 1 }, bad: { cpw: 3 } };
+  for (const r of [false, true]) {
+    const g = B.adGrid(mk({ ...o, ad: 'bad' }), 'y', r);
+    assert.deepEqual(g.map((x) => [x.ad, x.cpw, x.wishlists]), [['good', 0.5, 1800], ['mid', 1, 900], ['bad', 3, 300]]);
+    for (const x of g) {
+      for (const s of B.SCN) near(x.net[s], B.outcome(mk({ ...o, ad: x.ad }), s, 'y', r).net);
+      assert.ok(x.net.good > x.net.mid && x.net.mid > x.net.bad);
+    }
+    for (const s of B.SCN) assert.ok(g[0].net[s] > g[1].net[s] && g[1].net[s] > g[2].net[s]);
+  }
+  // Bütçe 0 ise maliyet hiçbir şeyi değiştirmez.
+  const z = B.adGrid(mk({ ...o, budget: 0 }), 'y', true);
+  for (const s of B.SCN) { assert.equal(z[0].net[s], z[1].net[s]); assert.equal(z[1].net[s], z[2].net[s]); }
 });

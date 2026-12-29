@@ -22,7 +22,8 @@
     launch: null,                                      // YYYY-MM-DD (null: bugünden 6 ay sonra)
     refMkt: true, refMktPct: 50, refCom: true, refComPct: 50, delay: 8, slide: 1.7, // destek; ay; aylık lira kaybı %
     steamCut: 30, usShare: 30, usTax: 10, exempt: 80, corpTax: 25, dividend: 15,
-    // o*: organik wishlist'in satışa dönme oranı (birikimli), cpw: bir wishlist'in maliyeti $, p: alınanın 1. yıl oranı
+    // Satış senaryosu: w, m, y organik wishlist'in satışa dönme oranı (birikimli), p alınan wishlist'in 1. yıl oranı.
+    // cpw satış senaryosuna ait DEĞİL: good/mid/bad burada reklamın ucuz/orta/pahalı wishlist maliyetidir ($), `ad` ile seçilir.
     good: { w: 20, m: 28, y: 63, cpw: 0.6, p: 20 },
     mid: { w: 15, m: 21, y: 47, cpw: 1, p: 15 },
     bad: { w: 10, m: 14, y: 32, cpw: 1.5, p: 10 },
@@ -66,6 +67,7 @@
     }
     i.monthly = isNum(v.monthly) ? pos(v.monthly) : pos(live.monthly || 0);
     i.fx = isNum(v.fx) && v.fx > 0 ? v.fx : live.fx || 0;
+    i.ad = SCN.includes(v.ad) ? v.ad : 'mid';
     i.launch = /^\d{4}-\d{2}-\d{2}$/.test(v.launch || '') ? v.launch : plusMonths(live.today, 6);
     i.months = monthsLeft(live.today, i.launch);
     return i;
@@ -96,10 +98,12 @@
   function paidRate(i, s, p) {
     return i[s].y > 0 ? pct(i[s].p) * Math.min(1, i[s][p] / i[s].y) : 0;
   }
-  const paidWishlists = (i, s, budget) => (i[s].cpw > 0 ? budget / i[s].cpw : 0);
+  /** Seçili reklam maliyeti, bir wishlist kaç $. Satış senaryosundan bağımsızdır. */
+  const adCost = (i) => i[i.ad].cpw;
+  const paidWishlists = (i, budget) => (adCost(i) > 0 ? budget / adCost(i) : 0);
 
   function copiesAt(i, s, p, organic, budget) {
-    return organic * orgRate(i, s, p) + paidWishlists(i, s, budget) * paidRate(i, s, p);
+    return organic * orgRate(i, s, p) + paidWishlists(i, budget) * paidRate(i, s, p);
   }
 
   /**
@@ -141,7 +145,7 @@
 
   /** O dönemin sonunda başabaş olmak için çıkış günü gereken organik wishlist. */
   function wishlistsNeeded(i, s, p, withRefund) {
-    const n = breakEven(i, withRefund && p === 'y') - paidWishlists(i, s, i.budget) * paidRate(i, s, p);
+    const n = breakEven(i, withRefund && p === 'y') - paidWishlists(i, i.budget) * paidRate(i, s, p);
     if (n <= 0) return 0;
     const r = orgRate(i, s, p);
     return r > 0 ? n / r : Infinity;
@@ -149,9 +153,9 @@
 
   /** Reklama giden 1 doların 1. yıldaki net getirisi, $ (tavanlar hariç). 0'ın altı: reklam kendini çıkarmaz. */
   function adReturn(i, s, withRefund) {
-    if (!(i[s].cpw > 0)) return -1;
+    if (!(adCost(i) > 0)) return -1;
     const c = perCopy(i);
-    return (paidRate(i, s, 'y') * (c.cash + (withRefund ? c.refund : 0))) / i[s].cpw + (withRefund && i.refMkt ? pct(i.refMktPct) * erosion(i) : 0) - 1;
+    return (paidRate(i, s, 'y') * (c.cash + (withRefund ? c.refund : 0))) / adCost(i) + (withRefund && i.refMkt ? pct(i.refMktPct) * erosion(i) : 0) - 1;
   }
 
   /** Reklamın başa baş kaldığı en yüksek wishlist maliyeti, $. */
@@ -177,7 +181,7 @@
     // Sonuç bütçeyle doğrusal artar; eğim yalnızca bir destek tavanı dolunca düşer. Parça parça ilk sıfırı ara.
     const caps = !withRefund ? [] : [
       i.refMkt ? CAP_MKT / (i.fx * pct(i.refMktPct)) : 0,
-      i.refCom ? (CAP_COM / (perCopy(i).steam * i.fx * pct(i.refComPct)) - i.organic * orgRate(i, s, 'y')) * i[s].cpw / paidRate(i, s, 'y') : 0,
+      i.refCom ? (CAP_COM / (perCopy(i).steam * i.fx * pct(i.refComPct)) - i.organic * orgRate(i, s, 'y')) * adCost(i) / paidRate(i, s, 'y') : 0,
     ].filter((b) => b > 0 && b < Infinity).sort((a, b) => a - b);
     let a = 0;
     for (const b of caps.concat(Infinity)) {
@@ -190,6 +194,15 @@
     return { state: 'cap', usd: Infinity };
   }
 
+  /** Her reklam maliyeti × her satış senaryosu: dönem sonunda şirkette kalan, ₺. */
+  function adGrid(i, p, withRefund) {
+    return SCN.map((k) => {
+      const j = Object.assign({}, i, { ad: k }), net = {};
+      for (const s of SCN) net[s] = outcome(j, s, p, withRefund).net;
+      return { ad: k, cpw: adCost(j), wishlists: paidWishlists(j, j.budget), net: net };
+    });
+  }
+
   function atPrice(i, price) {
     const j = Object.assign({}, i, { price: price });
     return { price: price, cash: perCopy(j).cash, no: breakEven(j, false), yes: breakEven(j, true), netNo: outcome(j, 'mid', 'y', false).net, netYes: outcome(j, 'mid', 'y', true).net };
@@ -197,6 +210,6 @@
 
   root.Breakeven = {
     SCN, PERIODS, DEFAULTS, CAP_MKT, CAP_COM, monthsLeft, resolve, erosion, perCopy, fixedCosts, mktRefund, comRefund, paidRate,
-    paidWishlists, copiesAt, companyTax, outcome, breakEven, wishlistsNeeded, adReturn, maxCpw, adGain, adsToClose, atPrice,
+    adCost, paidWishlists, copiesAt, companyTax, outcome, breakEven, wishlistsNeeded, adReturn, maxCpw, adGain, adsToClose, adGrid, atPrice,
   };
 })(typeof globalThis !== 'undefined' ? globalThis : this);
