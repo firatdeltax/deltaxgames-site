@@ -171,12 +171,23 @@
    * state: 'ok' (reklamsız da zarar yok), 'budget' (usd kadar reklam yeter), 'never' (reklam kendini çıkarmaz), 'cap' (destek tavanı yetmez)
    */
   function adsToClose(i, s, withRefund) {
-    const gap = -outcome(i, s, 'y', withRefund, { budget: 0 }).pre;
-    if (gap <= 0) return { state: 'ok', usd: 0 };
-    const k = adReturn(i, s, withRefund);
-    if (!(k > 1e-9) || !(i.fx > 0)) return { state: 'never', usd: Infinity };
-    const usd = gap / i.fx / k;
-    return outcome(i, s, 'y', withRefund, { budget: usd }).pre >= -1 ? { state: 'budget', usd: usd } : { state: 'cap', usd: Infinity };
+    const f = (b) => outcome(i, s, 'y', withRefund, { budget: b }).pre;
+    if (f(0) >= 0) return { state: 'ok', usd: 0 };
+    if (!(adReturn(i, s, withRefund) > 1e-9) || !(i.fx > 0)) return { state: 'never', usd: Infinity };
+    // Sonuç bütçeyle doğrusal artar; eğim yalnızca bir destek tavanı dolunca düşer. Parça parça ilk sıfırı ara.
+    const caps = !withRefund ? [] : [
+      i.refMkt ? CAP_MKT / (i.fx * pct(i.refMktPct)) : 0,
+      i.refCom ? (CAP_COM / (perCopy(i).steam * i.fx * pct(i.refComPct)) - i.organic * orgRate(i, s, 'y')) * i[s].cpw / paidRate(i, s, 'y') : 0,
+    ].filter((b) => b > 0 && b < Infinity).sort((a, b) => a - b);
+    let a = 0;
+    for (const b of caps.concat(Infinity)) {
+      const end = b < Infinity ? b : a + 1e6;
+      const k = (f(end) - f(a)) / (end - a);
+      const usd = k > 1e-9 ? a - f(a) / k : Infinity;
+      if (usd < Infinity && usd <= b) return { state: 'budget', usd: usd };
+      a = b;
+    }
+    return { state: 'cap', usd: Infinity };
   }
 
   function atPrice(i, price) {

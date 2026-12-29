@@ -19,8 +19,8 @@ test('kopya zinciri: fiyat → indirim → Steam → ABD stopajı → destek', (
 
 test('masraf çıkış gününe kadar: harcanan + ek + aylık × ay', () => {
   assert.equal(B.monthsLeft('2030-01-15', '2030-06-20'), 5);
-  assert.equal(B.monthsLeft('2029-12-29', '2030-07-22'), 7);
-  assert.equal(B.monthsLeft('2030-08-01', '2030-07-22'), 0);
+  assert.equal(B.monthsLeft('2029-11-29', '2030-06-22'), 7);
+  assert.equal(B.monthsLeft('2030-07-01', '2030-06-22'), 0);
   assert.equal(B.fixedCosts(mk()).total, 200000);
   assert.equal(B.fixedCosts(mk({ monthly: 1000, extra: 5000 })).total, 110000);
 });
@@ -86,6 +86,17 @@ test('destek tavanları', () => {
   const i = mk({ extra: 5e7 }), n = B.breakEven(i, true);
   near(n * 6.111 * 50 + B.CAP_COM, 50200000, 1e-3);
   assert.equal(B.adsToClose(mk({ extra: 5e8, organic: 0 }), 'mid', true).state, 'cap');
+});
+
+test('tavan dolsa da kendini çıkaran reklam açığı kapatır', () => {
+  // İyi: 0,20 × 6,111 / 0,60 = 2,04 $ → desteksiz de kârlı; destek gereken bütçeyi yalnızca düşürebilir.
+  for (const extra of [1e6, 1e7, 2e7, 5e7, 2e8]) {
+    const i = mk({ extra, organic: 0, good: { cpw: 0.6 } }), no = B.adsToClose(i, 'good', false), yes = B.adsToClose(i, 'good', true);
+    assert.equal(no.state, 'budget');
+    assert.equal(yes.state, 'budget');
+    assert.ok(yes.usd < no.usd);
+    near(B.outcome(i, 'good', 'y', true, { budget: yes.usd }).pre, 0, 1e-2);
+  }
 });
 
 test('vergi: oyun kârının istisna dışı kısmı ve desteğin tamamı; ortak cebi temettü oranını izler', () => {

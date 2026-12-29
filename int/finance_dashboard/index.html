@@ -809,13 +809,14 @@ let toastT=0;
 function toast(msg){const t=$('#toast');t.textContent=msg;t.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('on'),2800)}
 
 /* ---------- modal ---------- */
-let lastFocus=null;
+let lastFocus=null,modalNo=null; /* modalNo: pencere onaylanmadan kapanırsa (Vazgeç, Escape, dışarı tıklama) çalışır */
 function openModal(html){
+  modalNo=null;
   lastFocus=document.activeElement;
   const m=$('#modal');m.innerHTML='<div class="modal" role="dialog" aria-modal="true">'+html+'</div>';m.hidden=false;
   const first=m.querySelector('input:not([type=hidden]),select,textarea');if(first&&innerWidth>720)first.focus();
 }
-function closeModal(){const m=$('#modal');m.hidden=true;m.innerHTML='';if(lastFocus&&lastFocus.focus)try{lastFocus.focus()}catch(e){}}
+function closeModal(){const m=$('#modal'),no=modalNo;modalNo=null;m.hidden=true;m.innerHTML='';if(lastFocus&&lastFocus.focus)try{lastFocus.focus()}catch(e){}if(no)no()}
 $('#modal').addEventListener('mousedown',e=>{if(e.target.id==='modal')closeModal()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#modal').hidden)closeModal();if((e.key==='Enter'||e.key===' ')&&e.target.matches&&e.target.matches('[data-act="edit-tx"]')&&e.target.tagName!=='BUTTON'){e.preventDefault();openTxForm(S.tx.find(t=>t.id===e.target.dataset.id))}});
 const errMsg=e=>{const c=e&&e.code;
@@ -1155,8 +1156,11 @@ async function beSave(){
     const r=await api.set('scenarios',s.id,beDoc(s.name),S.be.curV);
     S.be.curV=r.version;S.be.base=v;await loadScen();beDraft();render();toast('Senaryo kaydedildi');
   }catch(e){
-    toast(errMsg(e));
-    if(e.code==='conflict'||e.code==='notfound'){await loadScen();const n=S.be.scen.find(x=>x.id===s.id);S.be.curV=n?n._v:null;beDraft();render()}
+    if(e.code!=='conflict'&&e.code!=='notfound'){toast(errMsg(e));return}
+    await loadScen();beDraft();render();
+    const n=S.be.scen.find(x=>x.id===s.id);if(!n||!beDirty()){toast(errMsg(e));return}
+    /* curV bilerek eski kalır: onay verilmeden bir sonraki Kaydet de çakışır, başkasının değişikliği sessizce silinmez */
+    beConfirm('Bu senaryo az önce değişti','"'+n.name+'"'+(n.by?', '+n.by+' tarafından':'')+' değiştirildi. Üstüne yazarsan o değişiklikler kaybolur. İkisini de tutmak için vazgeçip “Farklı kaydet”e bas.','Üstüne yaz',()=>{S.be.curV=n._v;return beSave()});
   }
 }
 function beSaveAs(){
@@ -1175,8 +1179,9 @@ function beSaveAs(){
 function beConfirm(title,text,ok,fn,no){
   openModal('<h2>'+esc(title)+'</h2><p class="note">'+esc(text)+'</p><div class="mfoot"><button type="button" class="btn" id="b-cancel">Vazgeç</button><button type="button" class="btn danger" id="b-ok">'+esc(ok)+'</button></div>');
   const g=id=>document.getElementById(id);
-  g('b-cancel').addEventListener('click',()=>{closeModal();if(no)no()});
-  g('b-ok').addEventListener('click',async()=>{closeModal();await fn()});
+  modalNo=no||null;
+  g('b-cancel').addEventListener('click',closeModal);
+  g('b-ok').addEventListener('click',async()=>{modalNo=null;closeModal();await fn()});
 }
 function beDelete(){
   const s=S.be.scen.find(x=>x.id===S.be.cur);if(!s||!beCanSave())return;
