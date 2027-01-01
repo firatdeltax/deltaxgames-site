@@ -31,7 +31,7 @@
   <main id="main" class="page">
     <div class="wrap">
       <h1>Privacy</h1>
-      <p class="updated">Last updated 28 December 2026</p>
+      <p class="updated">Last updated 2 January 2027</p>
       <div class="prose">
         <p class="intro" style="margin-top:24px">DeltaX Games decides what happens to the data described on this page. Questions, access requests and deletion requests all go to <a href="mailto:support@deltaxgames.com">support@deltaxgames.com</a>.</p>
 
@@ -65,7 +65,7 @@
           <li><strong>GameAnalytics</strong> shows us summary dashboards. It keeps those summaries under its own policy, and its software keeps a small cache on your computer.</li>
           <li><strong>Cloudflare</strong> stores the raw data, in the EU jurisdiction.</li>
           <li><strong>Our team and contractors</strong> read the data.</li>
-          <li><strong>Unity Relay</strong> and <strong>Vivox</strong> carry multiplayer sessions and voice chat. That traffic is the game itself, not our gameplay statistics.</li>
+          <li><strong>Steam</strong>, <strong>Unity Relay</strong> and <strong>Vivox</strong> carry multiplayer sessions and voice chat. That traffic is the game itself, not our gameplay statistics. See <a href="#chaos-convoy-online">playing online</a>.</li>
         </ul>
 
         <h3>How long we keep it</h3>
@@ -80,6 +80,22 @@
 
         <h3>Deleting your data</h3>
         <p>Email <a href="mailto:support@deltaxgames.com">support@deltaxgames.com</a> with the <em>Data code</em> shown in Settings → GAME. We will delete the matching data from our storage and ask GameAnalytics to delete theirs. You can also ask us what we hold about you or to correct it.</p>
+
+        <h2 id="chaos-convoy-online">Chaos Convoy: playing online</h2>
+        <p>This part is about co-op sessions. A solo game uses none of it. It is separate from the gameplay data above, so the <em>Share gameplay data</em> setting does not change it.</p>
+
+        <h3>Who carries a co-op session</h3>
+        <ul>
+          <li><strong>Steam</strong> carries it when the squad has no squad code. The game calls this a Steam squad. Valve handles the traffic under <a href="https://store.steampowered.com/privacy_agreement/">its own privacy policy</a>.</li>
+          <li><strong>Unity Relay</strong> carries it when the squad has a squad code. The other players do not see your IP address.</li>
+          <li><strong>Vivox</strong> carries voice chat.</li>
+        </ul>
+
+        <h3>Direct connections between Steam friends</h3>
+        <p>In a Steam squad, if the host and a player are friends on Steam, the game can connect their two computers directly, because that is faster. To do this, Steam gives each of the two the other's IP addresses: the public one and the one on the home network. If they are not friends on Steam, the game does not share these addresses, and Steam's own servers pass the traffic on.</p>
+
+        <h3>Finding your public address</h3>
+        <p>On a Mac, a Steam Deck or another Linux computer, the game asks a <strong>Cloudflare</strong> server what your public IP address is when you host or join a Steam squad. Cloudflare sees that address, but the game sends it no name, Steam account or game data. Cloudflare handles it under <a href="https://www.cloudflare.com/privacypolicy/">its own privacy policy</a>.</p>
 
         <h2 id="left-sheep-right-sheep">Left Sheep, Right Sheep</h2>
 
@@ -119,6 +135,7 @@
         <h2>Changes</h2>
         <p>If this page changes in a way that matters, we will update the date at the top.</p>
         <ul>
+          <li>2 January 2027: added how Chaos Convoy connects players online, including direct connections between Steam friends.</li>
           <li>28 December 2026: Holy Sheep is now called Thanks for a Million, Grandpa! What it sends has not changed.</li>
           <li>25 December 2026: added Left Sheep, Right Sheep and Holy Sheep.</li>
         </ul>
